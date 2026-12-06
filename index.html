@@ -207,7 +207,7 @@ html{scroll-padding-bottom:18px}
 .portrait-wrap{position:relative;isolation:isolate;cursor:pointer}
 .portrait-wrap:before{z-index:0;inset:-32px;opacity:0;transform:scale(.82);background:radial-gradient(circle,#f044382e 0%,#ed39252a 30%,#d52e1d14 55%,transparent 74%);filter:blur(16px);pointer-events:none}
 .portrait-wrap:after{z-index:0;inset:-20px;border-radius:50%;opacity:0;pointer-events:none}
-.portrait-wrap .portrait,.portrait-wrap .available{position:relative;z-index:1}
+.portrait-wrap .portrait{position:relative;z-index:1}.portrait-wrap .available{position:absolute;right:-5px;bottom:-4px;z-index:2}
 .portrait-wrap.glow-pulse:before{animation:portraitGlowTap .85s ease-out forwards}
 .portrait-wrap.glow-pulse:after{animation:portraitRedPulse .85s ease-out}
 @keyframes portraitGlowTap{0%{opacity:0;transform:scale(.78)}28%{opacity:1;transform:scale(1.02)}100%{opacity:0;transform:scale(1.28)}}
