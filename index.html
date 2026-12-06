@@ -79,9 +79,27 @@ h1{font-size:32px;font-weight:500;letter-spacing:-1.1px;margin:13px 0 3px;line-h
  .tech-stack{gap:4px}.tech{padding:4px 6px;font-size:6px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+.loading-screen{position:fixed;inset:0;z-index:1000;background:#080808;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s ease,visibility .45s ease}
+.loading-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-photo-wrap{width:88px;height:88px;padding:5px;border:1px solid #a8793d;border-radius:50%;box-shadow:0 0 30px #a66b2833,0 0 70px #a66b2818}
+.loader-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%;border-radius:50%;border:1px solid #302317}
+.loader-name{margin:17px 0 5px;font-size:12px;letter-spacing:3px;font-weight:700}
+.loader-name span{color:#e5a044}
+.loader-caption{font:8px "DM Mono",monospace;color:#777;letter-spacing:1.5px}
+.loader-line{width:66px;height:2px;margin-top:17px;background:#282018;border-radius:3px;overflow:hidden}
+.loader-line i{display:block;width:35%;height:100%;background:#e5a044;animation:loadline 1.1s ease-in-out infinite alternate}
+@keyframes loadline{from{transform:translateX(0)}to{transform:translateX(190%)}}
+@media(prefers-reduced-motion:reduce){.loader-line i{animation:none;width:100%}}
 </style>
 </head>
 <body>
+<div class="loading-screen" id="loadingScreen" aria-label="Loading portfolio">
+ <div class="loader-photo-wrap"><img class="loader-photo" src="https://raw.githubusercontent.com/amanjha-x07/about-me/main/public/IMG_20261130_182528.jpg" alt="Aman Kumar Jha"></div>
+ <p class="loader-name">AMAN <span>JHA</span></p>
+ <small class="loader-caption">LOADING PORTFOLIO</small>
+ <div class="loader-line"><i></i></div>
+</div>
 <header class="site-header">
  <a class="brand" href="#top"><span class="brand-logo">A</span><span>AMAN JHA</span><i class="status-dot"></i></a>
  <nav class="nav" aria-label="Main navigation">
@@ -123,6 +141,8 @@ let role=0,pos=0,deleting=false;
 const target=document.getElementById("typed");
 function typeRole(){const word=roles[role];pos+=deleting?-1:1;target.textContent=word.slice(0,pos);let delay=deleting?48:95;if(!deleting&&pos===word.length)delay=1700;if(deleting&&pos===0){deleting=false;role=(role+1)%roles.length;delay=350}else if(!deleting&&pos===word.length)deleting=true;setTimeout(typeRole,delay)}
 setTimeout(typeRole,1100);
+window.addEventListener("load",()=>{setTimeout(()=>document.getElementById("loadingScreen")?.classList.add("hide"),650)});
+setTimeout(()=>document.getElementById("loadingScreen")?.classList.add("hide"),2200);
 </script>
 </body>
 </html>
