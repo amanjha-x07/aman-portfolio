@@ -182,6 +182,27 @@ h1{font-size:32px;font-weight:500;letter-spacing:-1.1px;margin:13px 0 3px;line-h
 }
 @media(max-width:370px){.section-heading h2{font-size:31px}.project-preview{height:205px}.project-bottom{align-items:flex-start;flex-direction:column}.project-links{align-self:flex-end}.footer-grid{gap:20px 12px}}
 
+
+/* Interaction glow and mobile bottom-section visibility */
+.portrait-wrap{isolation:isolate;cursor:pointer}
+.portrait-wrap:before{content:"";position:absolute;z-index:-1;inset:-25px;border-radius:50%;background:radial-gradient(circle,#e3423628 0%,#d9342520 34%,transparent 72%);filter:blur(17px);opacity:.48;transition:opacity .25s,transform .25s}
+.portrait-wrap:after{content:"";position:absolute;z-index:-1;inset:-12px;border-radius:18px;background:radial-gradient(ellipse,#e3423620,transparent 72%);filter:blur(12px);opacity:0;pointer-events:none}
+.portrait-wrap.glow-pulse:before{opacity:1;transform:scale(1.18)}
+.portrait-wrap.glow-pulse:after{animation:portraitRedPulse .9s ease-out}
+@keyframes portraitRedPulse{0%{opacity:0;transform:scale(.82)}35%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.35)}}
+.contact-section{overflow:visible;min-height:680px}
+.site-footer{position:relative;z-index:1;display:block;visibility:visible;opacity:1;overflow:visible}
+.footer-grid>div{min-width:0}
+.footer-col a,.footer-col p,.footer-copy{overflow-wrap:anywhere}
+.footer-bottom{flex-wrap:wrap;line-height:1.7}
+html{scroll-padding-bottom:18px}
+@media(max-width:700px){
+ .contact-section{padding-top:105px;padding-bottom:95px;min-height:620px}
+ .site-footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+ .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ .footer-bottom{gap:7px}
+}
+
 </style>
 </head>
 <body>
@@ -293,6 +314,16 @@ h1{font-size:32px;font-weight:500;letter-spacing:-1.1px;margin:13px 0 3px;line-h
 <a class="back-top" href="#top" aria-label="Back to top">↑</a>
 
 <script>
+
+const portraitWrap=document.querySelector(".portrait-wrap");
+const portraitImage=document.querySelector(".portrait-wrap .portrait");
+portraitImage?.addEventListener("click",()=>{
+ portraitWrap.classList.remove("glow-pulse");
+ void portraitWrap.offsetWidth;
+ portraitWrap.classList.add("glow-pulse");
+ window.setTimeout(()=>portraitWrap.classList.remove("glow-pulse"),950);
+});
+
 const roles=["an AI Enthusiast","an Aspiring AI Engineer","a Curious Developer","a Lifelong Learner"];
 let role=0,pos=0,deleting=false;
 const target=document.getElementById("typed");
