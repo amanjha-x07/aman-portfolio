@@ -203,6 +203,16 @@ html{scroll-padding-bottom:18px}
  .footer-bottom{gap:7px}
 }
 
+
+/* Make the red glow visibly appear behind the portrait when tapped */
+.portrait-wrap{position:relative;isolation:isolate;cursor:pointer}
+.portrait-wrap:before{z-index:0;inset:-32px;opacity:0;transform:scale(.82);background:radial-gradient(circle,#f044382e 0%,#ed39252a 30%,#d52e1d14 55%,transparent 74%);filter:blur(16px);pointer-events:none}
+.portrait-wrap:after{z-index:0;inset:-20px;border-radius:50%;opacity:0;pointer-events:none}
+.portrait-wrap .portrait,.portrait-wrap .available{position:relative;z-index:1}
+.portrait-wrap.glow-pulse:before{animation:portraitGlowTap .85s ease-out forwards}
+.portrait-wrap.glow-pulse:after{animation:portraitRedPulse .85s ease-out}
+@keyframes portraitGlowTap{0%{opacity:0;transform:scale(.78)}28%{opacity:1;transform:scale(1.02)}100%{opacity:0;transform:scale(1.28)}}
+
 </style>
 </head>
 <body>
@@ -315,14 +325,15 @@ html{scroll-padding-bottom:18px}
 
 <script>
 
+
 const portraitWrap=document.querySelector(".portrait-wrap");
-const portraitImage=document.querySelector(".portrait-wrap .portrait");
-portraitImage?.addEventListener("click",()=>{
+portraitWrap?.addEventListener("click",()=>{
  portraitWrap.classList.remove("glow-pulse");
  void portraitWrap.offsetWidth;
  portraitWrap.classList.add("glow-pulse");
- window.setTimeout(()=>portraitWrap.classList.remove("glow-pulse"),950);
+ window.setTimeout(()=>portraitWrap.classList.remove("glow-pulse"),900);
 });
+
 
 const roles=["an AI Enthusiast","an Aspiring AI Engineer","a Curious Developer","a Lifelong Learner"];
 let role=0,pos=0,deleting=false;
