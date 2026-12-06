@@ -137,7 +137,7 @@ h1{font-size:32px;font-weight:500;letter-spacing:-1.1px;margin:13px 0 3px;line-h
 .project-empty{margin:0 auto 26px;text-align:center;color:#96918b;font-size:10px;line-height:1.6}
 .project-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;max-width:650px;margin:0 auto;padding:0 0 25px}
 .stat-card{background:#151515;border:1px solid #202020;border-radius:12px;text-align:center;padding:13px 7px}
-.stat-card strong{display:block;font-size:17px;margin:4px 0;color:#eee}.stat-card small{font-size:8px;color:#8c8780}
+.stat-card strong{display:block;font-size:17px;margin:4px 0;color:#eee}.stat-card small{display:block;font-size:8px;color:#8c8780}.stat-caption{display:block;margin-top:4px;font-size:7px;color:#625e58;letter-spacing:.2px}
 .contact-section{position:relative;min-height:740px;padding:145px 18px 125px;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate}
 .contact-section:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 52%,#8e4b1c19,transparent 42%)}
 .contact-heading{text-align:center;margin-bottom:25px}
@@ -416,10 +416,10 @@ html{scroll-padding-bottom:18px}
  </div>
  <p class="project-empty" id="projectEmpty" role="status" aria-live="polite" hidden>No projects match your search or selected filter.</p>
  <div class="project-stats">
-  <div class="stat-card"><span>📁</span><strong>1</strong><small>Total Projects</small></div>
-  <div class="stat-card"><span>⭐</span><strong>1</strong><small>Featured</small></div>
-  <div class="stat-card"><span>🧩</span><strong>5+</strong><small>Tech Stack</small></div>
-  <div class="stat-card"><span>♥</span><strong id="favoriteStat">0</strong><small>Favorites</small></div>
+  <div class="stat-card"><span>📁</span><strong>1</strong><small>Total Projects</small><span class="stat-caption">All projects</span></div>
+  <div class="stat-card"><span>⭐</span><strong>1</strong><small>Featured</small><span class="stat-caption">Top projects</span></div>
+  <div class="stat-card"><span>🧩</span><strong>5+</strong><small>Tech Stack</small><span class="stat-caption">Technologies</span></div>
+  <div class="stat-card"><span>♥</span><strong id="favoriteStat">0</strong><small>Favorites</small><span class="stat-caption">Liked projects</span></div>
  </div>
 </section>
 <section class="contact-section" id="contact">
