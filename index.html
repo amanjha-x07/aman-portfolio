@@ -134,8 +134,7 @@ h1{font-size:32px;font-weight:500;letter-spacing:-1.1px;margin:13px 0 3px;line-h
 .project-links{display:flex;gap:7px}
 .project-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;border-radius:11px;background:#242424;color:#eee;font-size:9px;font-weight:700;border:1px solid #303030}
 .project-link.github{width:38px;padding:0;font-size:13px}
-.load-more-wrap{text-align:center;margin:26px 0 30px}
-.load-more{border:1px solid #5b3918;border-radius:10px;padding:10px 18px;background:#39230f;color:#e8b365;font:9px Manrope;cursor:pointer}
+.project-empty{margin:0 auto 26px;text-align:center;color:#96918b;font-size:10px;line-height:1.6}
 .project-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;max-width:650px;margin:0 auto;padding:0 0 25px}
 .stat-card{background:#151515;border:1px solid #202020;border-radius:12px;text-align:center;padding:13px 7px}
 .stat-card strong{display:block;font-size:17px;margin:4px 0;color:#eee}.stat-card small{font-size:8px;color:#8c8780}
@@ -334,7 +333,7 @@ html{scroll-padding-bottom:18px}
   <span class="tech"><b>Py</b> Python</span><span class="tech"><b>Ja</b> Java</span><span class="tech"><b>JS</b> JavaScript</span><span class="tech"><b>⚛</b> React</span><span class="tech"><b>TS</b> TypeScript</span><span class="tech"><b>⌘</b> Node.js</span><span class="tech"><b>◆</b> Firebase</span><span class="tech"><b>✳</b> Gemini</span><span class="tech"><b>⌥</b> GitHub</span>
  </div>
  <div class="actions">
-  <a class="button" href="#about">About</a>
+  <a class="button" href="#top">About</a>
   <a class="button" href="https://github.com/amanjha-x07" target="_blank" rel="noreferrer">GitHub</a>
   <a class="button contact" href="#contact">Contact</a>
   <a class="icon-button" href="https://github.com/amanjha-x07" target="_blank" rel="noreferrer" aria-label="GitHub">⑂</a>
@@ -375,7 +374,7 @@ html{scroll-padding-bottom:18px}
        </div>
        <div class="home-composer"><span>Ask anything or paste a problem (Sign in with Google for photo solving)...</span><div class="home-composer-actions"><b>▧</b><span>✣ Auto⌄</span><i>↑</i></div></div>
       </div>
-      <span class="slide-caption">ACTUAL HOME PAGE LAYOUT · PROMPT SUGGESTIONS · IMAGE UPLOAD · AUTO MODE</span>
+      <span class="slide-caption">HOME PAGE PREVIEW · PROMPT SUGGESTIONS · IMAGE UPLOAD · AUTO MODE</span>
      </div>
      <div class="project-slide" data-slide-panel="1">
       <div class="mock-app">
@@ -385,7 +384,7 @@ html{scroll-padding-bottom:18px}
        <div class="mock-label">STEP-BY-STEP SOLUTION</div><div class="mock-answer">Understand the question, follow the key steps, and review the final answer with a clear explanation.</div>
        <div class="mock-tip">◎ &nbsp; Explanation adapts to your language</div>
       </div>
-      <span class="slide-caption">CONCEPT EXPLANATIONS &amp; SOLUTIONS</span>
+      <span class="slide-caption">FEATURE PREVIEW · CONCEPT EXPLANATIONS &amp; SOLUTIONS</span>
      </div>
      <div class="project-slide" data-slide-panel="2">
       <div class="mock-app">
@@ -394,7 +393,7 @@ html{scroll-padding-bottom:18px}
        <div class="mock-option selected">▤ &nbsp; Smart Notes · organized revision</div><div class="mock-option">✓ &nbsp; Quiz · check your understanding</div><div class="mock-option">↗ &nbsp; Adaptive Practice · build mastery</div><div class="mock-option">◌ &nbsp; Chat · continue asking questions</div>
        <div class="mock-tip">◷ &nbsp; Study history keeps your sessions together</div>
       </div>
-      <span class="slide-caption">SMART NOTES, QUIZZES &amp; ADAPTIVE PRACTICE</span>
+      <span class="slide-caption">FEATURE PREVIEW · SMART NOTES, QUIZZES &amp; ADAPTIVE PRACTICE</span>
      </div>
     </div>
     <div class="carousel-controls" aria-label="Choose project preview">
@@ -415,7 +414,7 @@ html{scroll-padding-bottom:18px}
    </div>
   </article>
  </div>
- <div class="load-more-wrap"><button class="load-more" type="button" id="loadMore">All projects shown</button></div>
+ <p class="project-empty" id="projectEmpty" role="status" aria-live="polite" hidden>No projects match your search or selected filter.</p>
  <div class="project-stats">
   <div class="stat-card"><span>📁</span><strong>1</strong><small>Total Projects</small></div>
   <div class="stat-card"><span>⭐</span><strong>1</strong><small>Featured</small></div>
@@ -479,25 +478,44 @@ document.querySelectorAll(".project-carousel").forEach(carousel=>{
 const projectSearch=document.getElementById("projectSearch");
 const projectCard=document.querySelector(".project-card");
 const likeButton=document.querySelector(".like-btn");
+const projectEmpty=document.getElementById("projectEmpty");
+const favoriteStat=document.getElementById("favoriteStat");
+const favoriteFilter=document.querySelector('.filter-btn[data-filter="favorites"]');
 let isFavorite=false;
-document.querySelectorAll(".filter-btn").forEach(btn=>btn.addEventListener("click",()=>{
- document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
- const favOnly=btn.dataset.filter==="favorites";
- projectCard.style.display=(!favOnly||isFavorite)?"":"none";
-}));
-projectSearch?.addEventListener("input",()=>{
- const query=projectSearch.value.trim().toLowerCase();
- projectCard.style.display=projectCard.dataset.title.includes(query)?"":"none";
-});
-likeButton?.addEventListener("click",()=>{
- isFavorite=!isFavorite;
+try{isFavorite=localStorage.getItem("amanPortfolioStudyMateFavorite")==="true"}catch(error){}
+function syncFavoriteUI(){
+ if(!likeButton)return;
  likeButton.classList.toggle("liked",isFavorite);
  likeButton.setAttribute("aria-pressed",String(isFavorite));
  likeButton.querySelector(".like-count").textContent=isFavorite?"1":"0";
- document.getElementById("favoriteStat").textContent=isFavorite?"1":"0";
- if(document.querySelector('.filter-btn[data-filter="favorites"]').classList.contains("active"))projectCard.style.display=isFavorite?"":"none";
+ if(favoriteStat)favoriteStat.textContent=isFavorite?"1":"0";
+}
+function updateProjectVisibility(){
+ const query=(projectSearch?.value||"").trim().toLowerCase();
+ const favoritesOnly=favoriteFilter?.classList.contains("active");
+ const matchesSearch=(projectCard?.dataset.title||"").includes(query);
+ const visible=matchesSearch&&(!favoritesOnly||isFavorite);
+ if(projectCard)projectCard.hidden=!visible;
+ if(projectEmpty)projectEmpty.hidden=visible;
+}
+document.querySelectorAll(".filter-btn").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".filter-btn").forEach(item=>{
+  const active=item===btn;
+  item.classList.toggle("active",active);
+  item.setAttribute("aria-pressed",String(active));
+ });
+ updateProjectVisibility();
+}));
+projectSearch?.addEventListener("input",updateProjectVisibility);
+likeButton?.addEventListener("click",()=>{
+ isFavorite=!isFavorite;
+ try{localStorage.setItem("amanPortfolioStudyMateFavorite",String(isFavorite))}catch(error){}
+ syncFavoriteUI();
+ updateProjectVisibility();
 });
+syncFavoriteUI();
+updateProjectVisibility();
+
 document.getElementById("contactForm")?.addEventListener("submit",async event=>{
  event.preventDefault();
  const form=event.currentTarget;
