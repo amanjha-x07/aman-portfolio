@@ -213,6 +213,38 @@ html{scroll-padding-bottom:18px}
 .portrait-wrap.glow-pulse:after{animation:portraitRedPulse .85s ease-out}
 @keyframes portraitGlowTap{0%{opacity:0;transform:scale(.78)}28%{opacity:1;transform:scale(1.02)}100%{opacity:0;transform:scale(1.28)}}
 
+
+/* Clickable project screenshot carousel */
+.project-carousel{height:290px;display:flex;flex-direction:column}
+.project-carousel .preview-top{flex:0 0 28px}
+.slide-count{font-size:8px;color:#777}.slide-count b{color:#e9aa54}
+.carousel-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#5a351b33,transparent 70%),#0b0b0b}
+.project-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:13px 16px 27px;opacity:0;transform:translateX(18px);transition:opacity .28s ease,transform .28s ease;pointer-events:none}
+.project-slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
+.project-slide .studymate-screen{width:100%;height:100%;padding:12px;justify-content:center;background:transparent}
+.project-slide .studymate-mark{width:30px;height:30px;font-size:15px}
+.project-slide .studymate-screen h3{font-size:22px;margin:7px 0 4px}
+.project-slide .studymate-screen p{font-size:8px;margin-bottom:10px}
+.mock-input{margin-top:15px;width:min(100%,330px);padding:9px 11px;border:1px solid #554027;border-radius:9px;background:#17130e;color:#aaa;font-size:7px;text-align:left}
+.mock-input i{float:right;color:#e7a24b;font-style:normal}
+.mock-app{width:min(100%,390px);padding:14px;border:1px solid #30271d;border-radius:12px;background:linear-gradient(145deg,#17140f,#0c0c0c);box-shadow:0 12px 30px #0008}
+.mock-app-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #30271d;color:#eee;font-size:10px}
+.mock-app-head em{font-style:normal;color:#e5a044}.mock-app-head span{font-size:7px;color:#d8a85e;background:#2a1d10;padding:5px 7px;border-radius:12px}
+.mock-label{margin-top:12px;color:#c18b49;font:7px "DM Mono",monospace;letter-spacing:1px}
+.mock-question{margin-top:5px;color:#eee;font-size:12px;font-weight:700}
+.mock-answer{margin-top:7px;color:#aaa;font-size:8px;line-height:1.65}
+.mock-tip{margin-top:12px;padding:7px 9px;border-radius:7px;background:#1c1b12;color:#d9b875;font-size:7px}
+.mock-option{margin-top:7px;padding:7px 9px;border:1px solid #302a20;border-radius:7px;color:#aaa;font-size:8px}
+.mock-option.selected{border-color:#9a672e;background:#2a1d10;color:#efb75f}
+.slide-caption{position:absolute;bottom:8px;color:#777168;font:6px "DM Mono",monospace;letter-spacing:1px;text-align:center}
+.carousel-controls{position:absolute;z-index:3;bottom:8px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:13px}
+.carousel-dots{display:flex;align-items:center;gap:7px}
+.carousel-dot{width:6px;height:6px;border:0;padding:0;border-radius:50%;background:#64594c;opacity:.65;cursor:pointer;transition:all .2s}
+.carousel-dot.active{width:19px;border-radius:5px;background:#e8a34d;opacity:1;box-shadow:0 0 9px #d68c3944}
+.carousel-arrow{width:20px;height:20px;border:1px solid #40301f;border-radius:50%;background:#17120d;color:#d8a052;font-size:14px;line-height:1;cursor:pointer}
+.carousel-arrow:hover,.carousel-dot:hover{filter:brightness(1.35)}
+@media(min-width:700px){.project-carousel{height:430px}.project-slide .studymate-screen h3{font-size:34px}.project-slide .studymate-screen p{font-size:10px}.mock-app{padding:20px}.mock-app-head{font-size:13px}.mock-question{font-size:16px}.mock-answer{font-size:10px}.mock-tip,.mock-option{font-size:9px}.slide-caption{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.project-slide{transition:none}}
 </style>
 </head>
 <body>
@@ -270,14 +302,42 @@ html{scroll-padding-bottom:18px}
  </div>
  <div class="project-list" id="projectList">
   <article class="project-card" data-title="studymate ai learning assistant react typescript firebase gemini">
-   <div class="project-preview">
+   <div class="project-preview project-carousel" data-slide="0" aria-label="StudyMate AI project preview carousel">
     <span class="featured-tag">★ &nbsp; Featured</span>
-    <div class="preview-top"><span>◉ &nbsp; STUDYMATE AI</span><span class="preview-dots"><i></i><i></i><i></i></span><span>⌗ &nbsp; APP</span></div>
-    <div class="studymate-screen">
-     <div class="studymate-mark">S</div>
-     <h3>Study<span>Mate</span> AI</h3>
-     <p>Learn any subject, in your own language</p>
-     <div class="preview-pills"><span>✦ Explain</span><span>⌁ Solve</span><span>▤ Smart Notes</span><span>✓ Quiz</span></div>
+    <div class="preview-top"><span>◉ &nbsp; STUDYMATE AI</span><span class="slide-count"><b>01</b> / 03</span><span>⌗ &nbsp; APP</span></div>
+    <div class="carousel-stage">
+     <div class="project-slide active" data-slide-panel="0">
+      <div class="studymate-screen">
+       <div class="studymate-mark">S</div><h3>Study<span>Mate</span> AI</h3>
+       <p>Learn any subject, in your own language</p>
+       <div class="preview-pills"><span>✦ Explain</span><span>⌁ Solve</span><span>▤ Smart Notes</span><span>✓ Quiz</span></div>
+       <div class="mock-input">Ask anything or upload a problem photo... <i>➤</i></div>
+      </div>
+      <span class="slide-caption">YOUR PERSONAL AI LEARNING SPACE</span>
+     </div>
+     <div class="project-slide" data-slide-panel="1">
+      <div class="mock-app">
+       <div class="mock-app-head"><b>StudyMate <em>AI</em></b><span>✦ Explain</span></div>
+       <div class="mock-label">QUESTION</div><div class="mock-question">What is Artificial Intelligence?</div>
+       <div class="mock-label">EXPLANATION</div><div class="mock-answer">Artificial Intelligence is a field of computer science that enables machines to perform tasks that usually require human intelligence.</div>
+       <div class="mock-tip">✦ &nbsp; Explained in simple language</div>
+      </div>
+      <span class="slide-caption">CONCEPT EXPLANATIONS &amp; SOLUTIONS</span>
+     </div>
+     <div class="project-slide" data-slide-panel="2">
+      <div class="mock-app">
+       <div class="mock-app-head"><b>StudyMate <em>AI</em></b><span>▤ Smart Notes</span></div>
+       <div class="mock-label">YOUR PRACTICE</div><div class="mock-question">Quick knowledge check</div>
+       <div class="mock-option selected">✓ &nbsp; Adaptive practice</div><div class="mock-option">○ &nbsp; Smart notes</div><div class="mock-option">○ &nbsp; Topic quiz</div>
+       <div class="mock-tip">✓ &nbsp; Learn, revise and track mastery</div>
+      </div>
+      <span class="slide-caption">SMART NOTES, QUIZZES &amp; ADAPTIVE PRACTICE</span>
+     </div>
+    </div>
+    <div class="carousel-controls" aria-label="Choose project preview">
+     <button class="carousel-arrow prev" type="button" aria-label="Previous screenshot">‹</button>
+     <div class="carousel-dots"><button class="carousel-dot active" type="button" data-slide-to="0" aria-label="Show screenshot 1"></button><button class="carousel-dot" type="button" data-slide-to="1" aria-label="Show screenshot 2"></button><button class="carousel-dot" type="button" data-slide-to="2" aria-label="Show screenshot 3"></button></div>
+     <button class="carousel-arrow next" type="button" aria-label="Next screenshot">›</button>
     </div>
    </div>
    <div class="project-info">
@@ -340,6 +400,18 @@ let role=0,pos=0,deleting=false;
 const target=document.getElementById("typed");
 function typeRole(){const word=roles[role];pos+=deleting?-1:1;target.textContent=word.slice(0,pos);let delay=deleting?48:95;if(!deleting&&pos===word.length)delay=1700;if(deleting&&pos===0){deleting=false;role=(role+1)%roles.length;delay=350}else if(!deleting&&pos===word.length)deleting=true;setTimeout(typeRole,delay)}
 setTimeout(typeRole,1100);
+
+
+// Project preview carousel: dots and arrows switch between feature previews.
+document.querySelectorAll(".project-carousel").forEach(carousel=>{
+ const panels=[...carousel.querySelectorAll("[data-slide-panel]")];
+ const dots=[...carousel.querySelectorAll("[data-slide-to]")];
+ const count=carousel.querySelector(".slide-count b");let current=0;
+ function showSlide(index){current=(index+panels.length)%panels.length;panels.forEach((panel,i)=>panel.classList.toggle("active",i===current));dots.forEach((dot,i)=>{dot.classList.toggle("active",i===current);dot.setAttribute("aria-current",i===current?"true":"false")});if(count)count.textContent=String(current+1).padStart(2,"0");carousel.dataset.slide=String(current)}
+ dots.forEach(dot=>dot.addEventListener("click",()=>showSlide(Number(dot.dataset.slideTo))));
+ carousel.querySelector(".prev")?.addEventListener("click",()=>showSlide(current-1));
+ carousel.querySelector(".next")?.addEventListener("click",()=>showSlide(current+1));
+});
 
 const projectSearch=document.getElementById("projectSearch");
 const projectCard=document.querySelector(".project-card");
