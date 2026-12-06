@@ -290,6 +290,15 @@ html{scroll-padding-bottom:18px}
  .project-slide .home-composer{font-size:8px;padding:12px 13px;gap:10px}
  .home-composer-actions{font-size:9px}
 }
+
+/* Keep the complete first StudyMate AI carousel screen white, including its frame */
+.project-carousel:has(.project-slide[data-slide-panel="0"].active) .preview-top{background:#fff;color:#344054;border-bottom:1px solid #e9edf2}
+.project-carousel:has(.project-slide[data-slide-panel="0"].active) .preview-dots i{background:#c5cad3}
+.project-carousel:has(.project-slide[data-slide-panel="0"].active) .slide-count{color:#667085}
+.project-carousel:has(.project-slide[data-slide-panel="0"].active) .carousel-stage{background:#f8fafc}
+.project-slide[data-slide-panel="0"]{padding:0 0 26px}
+.project-slide[data-slide-panel="0"] .home-mock{width:100%;max-width:none;height:100%;border:0;border-radius:0;box-shadow:none;background:#f8fafc}
+.project-slide[data-slide-panel="0"] .slide-caption{color:#667085}
 </style>
 </head>
 <body>
