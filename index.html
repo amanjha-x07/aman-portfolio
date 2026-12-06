@@ -259,6 +259,37 @@ html{scroll-padding-bottom:18px}
 .home-composer{display:flex;align-items:center;gap:7px;margin-top:9px;padding:8px 9px;border:1px solid #44331e;border-radius:8px;background:#0d0d0b;color:#898278;font-size:6px}.home-composer span{flex:1}.home-composer b{font-size:9px;color:#d7a35b}.home-composer .send{width:16px;height:16px;border-radius:5px;display:grid;place-items:center;background:#b9792b;color:#17100a}
 .home-history{display:flex;justify-content:space-between;gap:6px;padding:8px 2px 0;color:#aaa092;font-size:6px}.home-history span{color:#777067}
 @media(min-width:700px){.home-mock{padding:17px 19px 13px}.home-brand{font-size:12px}.home-brand-icon{width:24px;height:24px;font-size:12px}.home-language{font-size:8px}.home-welcome{padding:15px 2px 12px}.home-welcome small{font-size:8px}.home-welcome strong{font-size:23px}.home-welcome p{font-size:9px}.home-feature-grid{gap:8px}.home-feature{min-height:58px;padding:9px}.home-feature i{font-size:13px}.home-feature b{font-size:9px}.home-feature small{font-size:7px}.home-composer{font-size:8px;padding:10px}.home-history{font-size:8px}}
+
+/* Match the real StudyMate AI home page: light UI, centered welcome and bottom composer */
+.project-slide .home-mock{position:relative;width:min(100%,520px);height:100%;min-height:0;padding:0 13px 10px;border:1px solid #e5e7eb;border-radius:11px;background:#f8fafc;color:#18202d;box-shadow:0 10px 28px #0002;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.project-slide .home-mock-head{height:34px;flex:0 0 34px;margin:0 -13px;padding:0 11px;border-bottom:1px solid #e9edf2;background:#fff;display:flex;align-items:center;justify-content:space-between}
+.project-slide .home-brand{gap:6px;color:#293241;font-size:9px}
+.project-slide .home-brand-icon{width:auto;height:auto;background:transparent;color:#5d6470;font-size:12px}
+.home-top-actions{display:flex;align-items:center;gap:7px;color:#596273;font-size:6px}
+.home-top-actions span:last-child{padding:5px 8px;border:1px solid #e4e7ec;border-radius:7px;background:#fff}
+.project-slide .home-screen-center{width:100%;max-width:360px;margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:5px 0}
+.home-app-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;font-size:16px;box-shadow:0 3px 8px #6d4ce733}
+.project-slide .home-screen-center h3{font-size:22px;color:#111827;letter-spacing:-.8px;margin:10px 0 5px}
+.project-slide .home-screen-center p{font-size:7px;line-height:1.6;color:#6b7280;margin:0 0 14px}
+.home-suggestions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.home-suggestions span{min-height:30px;display:flex;align-items:center;padding:7px 9px;text-align:left;border:1px solid #e8ebf0;border-radius:9px;background:#fff;color:#46505e;font-size:6px;box-shadow:0 2px 4px #10182808}
+.home-powered{margin-top:15px;color:#9aa1ac;font-size:5.5px;line-height:1.6}
+.home-powered u{color:#667085;text-underline-offset:2px}
+.project-slide .home-composer{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:8px;flex:0 0 auto;margin-top:8px;padding:9px 10px;border:1px solid #e5e7eb;border-radius:13px;background:#fff;color:#a0a7b2;font-size:6px;box-shadow:0 3px 12px #1018280c}
+.home-composer-actions{display:flex;align-items:center;gap:12px;color:#707988;font-size:7px}
+.home-composer-actions b{font-size:11px;color:#98a1ae}.home-composer-actions span{flex:1}.home-composer-actions i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#eef1f6;color:#98a1ae;font-style:normal;font-size:11px}
+@media(min-width:700px){
+ .project-slide .home-mock{padding:0 18px 14px}
+ .project-slide .home-mock-head{height:42px;flex-basis:42px;margin:0 -18px;padding:0 16px}
+ .project-slide .home-brand{font-size:11px}.home-top-actions{font-size:8px}
+ .home-app-icon{width:40px;height:40px;font-size:19px}
+ .project-slide .home-screen-center h3{font-size:29px}
+ .project-slide .home-screen-center p{font-size:9px;margin-bottom:17px}
+ .home-suggestions{gap:8px}.home-suggestions span{min-height:38px;font-size:8px;padding:9px 11px}
+ .home-powered{font-size:7px;margin-top:19px}
+ .project-slide .home-composer{font-size:8px;padding:12px 13px;gap:10px}
+ .home-composer-actions{font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -322,20 +353,20 @@ html{scroll-padding-bottom:18px}
     <div class="carousel-stage">
      <div class="project-slide active" data-slide-panel="0">
       <div class="home-mock">
-       <div class="home-mock-head"><div class="home-brand"><span class="home-brand-icon">S</span><b>StudyMate <em>AI</em></b></div><span class="home-language">◎ Auto language</span></div>
-       <div class="home-welcome"><small>YOUR AI STUDY COMPANION</small><strong>What shall we learn<br>today?</strong><p>Ask a question, upload a problem photo, or explore any topic.</p></div>
-       <div class="home-feature-grid">
-        <div class="home-feature"><i>✦</i><b>Explain</b><small>Understand concepts</small></div>
-        <div class="home-feature"><i>⌁</i><b>Solve</b><small>Step-by-step answers</small></div>
-        <div class="home-feature"><i>▤</i><b>Smart Notes</b><small>Quick revision notes</small></div>
-        <div class="home-feature"><i>✓</i><b>Quiz</b><small>Test your knowledge</small></div>
-        <div class="home-feature"><i>↗</i><b>Adaptive Practice</b><small>Practice at your level</small></div>
-        <div class="home-feature"><i>◌</i><b>Chat</b><small>Ask follow-up questions</small></div>
+       <div class="home-mock-head"><div class="home-brand"><span class="home-brand-icon">▣</span><b>StudyMate AI</b></div><div class="home-top-actions"><span>✎ New Chat</span><span>⇥ Sign In</span></div></div>
+       <div class="home-screen-center">
+        <div class="home-app-icon">▣</div>
+        <h3>StudyMate AI</h3>
+        <p>Ask a question, upload a problem photo, or explore any<br> topic in your language.</p>
+        <div class="home-suggestions">
+         <span>Solve 2x² − 5x + 2 = 0</span><span>Explain Newton's Second Law</span>
+         <span>Smart notes on Photosynthesis</span><span>Quiz me on Probability</span>
+        </div>
+        <div class="home-powered">Powered by Firebase &amp; Google Gemini · <u>Privacy &amp; Data Handling Notice</u></div>
        </div>
-       <div class="home-composer"><span>Ask anything or upload a problem photo...</span><b>▧</b><b class="send">➤</b></div>
-       <div class="home-history">◷ &nbsp; Recent study history <span>Today · Previous days</span></div>
+       <div class="home-composer"><span>Ask anything or paste a problem (Sign in with Google for photo solving)...</span><div class="home-composer-actions"><b>▧</b><span>✣ Auto⌄</span><i>↑</i></div></div>
       </div>
-      <span class="slide-caption">HOME PAGE · ALL LEARNING MODES · AUTO LANGUAGE · HISTORY</span>
+      <span class="slide-caption">ACTUAL HOME PAGE LAYOUT · PROMPT SUGGESTIONS · IMAGE UPLOAD · AUTO MODE</span>
      </div>
      <div class="project-slide" data-slide-panel="1">
       <div class="mock-app">
