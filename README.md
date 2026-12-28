@@ -39,8 +39,8 @@ A personalized global news platform built to help readers explore important stor
 
 ## Portfolio Features
 
-- Responsive project showcase with a dedicated preview and information area for each project.
-- Project preview carousels with navigation arrows and slide indicators.
+- Hami Parsa reference-inspired, full-width project rows: 16:10 preview carousel on the left and project details on the right on desktop; stacked layout on mobile.
+- Project preview carousels with navigation arrows, slide indicators, and touch-swipe navigation.
 - **All Projects** and **Favorites** filters.
 - Project search by title and related keywords.
 - Like buttons for both projects, with favorite state saved in the browser when local storage is available.
