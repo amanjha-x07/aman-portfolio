@@ -312,16 +312,48 @@ html{scroll-padding-bottom:18px}
 .project-slide .mock-option{background:#fff!important;border-color:#e1e5eb!important;color:#465164!important}
 .project-slide .mock-option.selected{background:#fff8e9!important;border-color:#e8c98c!important;color:#805414!important}
 
-/* WorldBrief — authentic product screenshots */
-.worldbrief-carousel{height:370px;background:#f7f4ee;border-color:#d8d0c5}
-.worldbrief-carousel .preview-top{background:#171717;color:#eee;border-bottom-color:#2a2520}
-.worldbrief-carousel .carousel-stage{background:#f7f4ee}
-.worldbrief-carousel .project-slide{padding:8px 12px 36px}
-.worldbrief-shot{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;box-shadow:0 5px 22px #0002}
-.worldbrief-carousel .slide-caption{bottom:34px;color:#84343a;background:#f7f4ee;padding:2px 6px;border-radius:4px;font-size:6px}
+
+
+/* WorldBrief editorial showcase — text-led, matching its cream / charcoal / red identity */
+.worldbrief-carousel{height:385px;background:#f7f5f0;border-color:#d9d3c9}
+.worldbrief-carousel .preview-top{background:#171717;color:#f4f1eb;border-bottom-color:#302d29;font-size:7px}
+.worldbrief-carousel .carousel-stage{background:#f7f5f0}
+.worldbrief-carousel .project-slide{padding:9px 13px 37px}
+.wb-screen{width:min(100%,510px);height:100%;padding:16px 17px 12px;background:#fbfaf7;color:#222;display:flex;flex-direction:column;justify-content:center;border:1px solid #e8e3da;box-shadow:0 7px 22px #28201612;text-align:left}
+.wb-masthead{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #252525;padding-bottom:8px;margin-bottom:12px}
+.wb-masthead>span{font:700 16px Georgia,serif;letter-spacing:-.7px}.wb-masthead>span span{color:#b72d35}
+.wb-masthead small{font:5px "DM Mono",monospace;letter-spacing:.7px;color:#777}
+.wb-kicker{font:6px "DM Mono",monospace;letter-spacing:1.2px;color:#b32e36;margin-bottom:7px}
+.wb-screen h2{font:500 27px/1.02 Georgia,serif;letter-spacing:-.8px;margin:0 0 8px;color:#242321}
+.wb-screen h2 span{color:#b52d36}
+.wb-lead{font:8px/1.6 Manrope,Arial,sans-serif;color:#6e6a65;margin:0;max-width:430px}
+.wb-rule{height:1px;background:#bcb5aa;margin:12px 0 10px}
+.wb-story{display:flex;flex-direction:column;gap:5px;border-left:3px solid #b52d36;padding:3px 0 3px 10px}
+.wb-label{font:6px "DM Mono",monospace;color:#b52d36;letter-spacing:1px}
+.wb-story strong{font:600 14px Georgia,serif;color:#2b2926}
+.wb-story small{font:6px Manrope,sans-serif;color:#827d76}
+.wb-bottomline{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:8px;border-top:1px solid #ddd7cd;font:6px "DM Mono",monospace;color:#6e6962;letter-spacing:.5px}
+.wb-topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+.wb-topic-grid>div{min-height:57px;padding:8px;border:1px solid #e2ddd4;background:#fff}
+.wb-topic-grid b{display:block;font:6px "DM Mono",monospace;color:#b52d36;margin-bottom:5px}
+.wb-topic-grid strong{display:block;font:600 10px Georgia,serif;color:#282725}
+.wb-topic-grid small{display:block;font:6px Manrope,sans-serif;color:#77716a;margin-top:3px}
+.wb-editorial-note{margin-top:12px;padding-top:8px;border-top:1px solid #ded8ce;font:6px "DM Mono",monospace;letter-spacing:1px;color:#a42b34}
+.wb-pref-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.wb-pref-list span{padding:8px 7px;background:#fff;border:1px solid #e5dfd5;color:#48443f;font:7px Manrope,sans-serif}
+.wb-pref-list span:first-letter{color:#b52d36}
+.wb-callout{margin-top:12px;padding:9px 10px;background:#282725;color:#f8f5ef;border-left:3px solid #b52d36;display:flex;flex-direction:column;gap:4px}
+.wb-callout b{font:6px "DM Mono",monospace;letter-spacing:1px;color:#e9b7b6}
+.wb-callout small{font:7px/1.5 Manrope,sans-serif;color:#ddd7cf}
+.wb-setting{margin-top:9px;padding:9px 10px;background:#fff;border:1px solid #e4ded4;display:flex;flex-direction:column;gap:5px}
+.wb-setting>span{font:6px "DM Mono",monospace;letter-spacing:1px;color:#a62b34}
+.wb-setting strong{font:600 11px Georgia,serif;color:#33312e}
+.wb-setting i{float:right;font:normal 11px Manrope;color:#b52d36}
+.wb-footer-note{margin-top:13px;font:6px "DM Mono",monospace;letter-spacing:.7px;color:#817a71}
+.worldbrief-carousel .slide-caption{bottom:34px;color:#9f2932;background:#f7f5f0;padding:2px 5px;font-size:6px}
 .worldbrief-carousel .carousel-controls{bottom:7px}
-@media(min-width:700px){.worldbrief-carousel{height:470px}.worldbrief-carousel .slide-caption{font-size:7px}}
-@media(max-width:370px){.worldbrief-carousel{height:340px}}
+@media(min-width:700px){.worldbrief-carousel{height:470px}.wb-screen{padding:24px 28px}.wb-screen h2{font-size:37px}.wb-lead{font-size:10px}.wb-masthead>span{font-size:21px}.wb-topic-grid>div{min-height:69px;padding:11px}.wb-topic-grid strong{font-size:13px}.wb-setting{padding:12px}.wb-setting strong{font-size:14px}.wb-story strong{font-size:18px}.worldbrief-carousel .slide-caption{font-size:7px}}
+@media(max-width:370px){.worldbrief-carousel{height:350px}.wb-screen{padding:12px}.wb-screen h2{font-size:23px}.wb-topic-grid>div{min-height:50px}.wb-bottomline{gap:7px}}
 
 </style>
 </head>
@@ -439,42 +471,74 @@ html{scroll-padding-bottom:18px}
    </div>
   </article>
   <article class="project-card" data-title="worldbrief global news personalized news next.js typescript supabase vercel">
-   <div class="project-preview project-carousel worldbrief-carousel" data-slide="0" aria-label="WorldBrief real product screenshots carousel">
+   <div class="project-preview project-carousel worldbrief-carousel" data-slide="0" aria-label="WorldBrief product overview carousel">
     <span class="featured-tag">✦ &nbsp; Featured Project</span>
-    <div class="preview-top"><span>◉ &nbsp; WORLDBRIEF</span><span class="slide-count"><b>01</b> / 04</span><span>GLOBAL NEWS</span></div>
+    <div class="preview-top"><span>◉ &nbsp; WORLDBRIEF</span><span class="slide-count"><b>01</b> / 04</span><span>THE WORLD, IN CONTEXT</span></div>
     <div class="carousel-stage">
      <div class="project-slide active" data-slide-panel="0">
-      <img class="worldbrief-shot" src="assets/worldbrief/01-worldbrief-homepage.jpg" alt="WorldBrief public homepage showing Top Stories and latest news">
-      <span class="slide-caption">01 · PUBLIC HOMEPAGE &amp; TOP STORIES</span>
+      <div class="wb-screen wb-home">
+       <div class="wb-masthead"><span>World<span>Brief.</span></span><small>THE WORLD IS MOVING. STAY INFORMED.</small></div>
+       <div class="wb-kicker">WORLD NEWS · YOUR DAILY OVERVIEW</div>
+       <h2>Top Stories<span>.</span></h2>
+       <p class="wb-lead">A clearer view of the stories shaping our world — bringing important developments together in one reading experience.</p>
+       <div class="wb-rule"></div>
+       <div class="wb-story"><span class="wb-label">IN FOCUS</span><strong>Understand the headlines that matter.</strong><small>Top stories · Latest updates · More perspectives</small></div>
+       <div class="wb-bottomline"><span>WORLD</span><span>BUSINESS</span><span>TECHNOLOGY</span><span>SCIENCE</span></div>
+      </div>
+      <span class="slide-caption">01 · A GLOBAL NEWS HOMEPAGE</span>
      </div>
      <div class="project-slide" data-slide-panel="1">
-      <img class="worldbrief-shot" src="assets/worldbrief/02-worldbrief-sign-in.jpg" alt="WorldBrief sign in and create account screen">
-      <span class="slide-caption">02 · SIGN IN &amp; CREATE ACCOUNT</span>
+      <div class="wb-screen">
+       <div class="wb-kicker">DISCOVER WHAT MATTERS</div>
+       <h2>News without borders<span>.</span></h2>
+       <p class="wb-lead">Explore current affairs and important updates across regions and topics, with a clean editorial layout built for reading.</p>
+       <div class="wb-topic-grid">
+        <div><b>01</b><strong>Top Stories</strong><small>Major developments at a glance</small></div>
+        <div><b>02</b><strong>Latest Updates</strong><small>Fresh headlines as they emerge</small></div>
+        <div><b>03</b><strong>More Stories</strong><small>Explore beyond the front page</small></div>
+        <div><b>04</b><strong>Local &amp; Global</strong><small>Stories across places and perspectives</small></div>
+       </div>
+       <div class="wb-editorial-note">ONE WORLD. MANY STORIES. MORE CONTEXT.</div>
+      </div>
+      <span class="slide-caption">02 · GLOBAL COVERAGE &amp; EDITORIAL DISCOVERY</span>
      </div>
      <div class="project-slide" data-slide-panel="2">
-      <img class="worldbrief-shot" src="assets/worldbrief/03-preferences-interests.jpg" alt="WorldBrief Preferences and Interests screen">
-      <span class="slide-caption">03 · PERSONALIZE YOUR NEWS INTERESTS</span>
+      <div class="wb-screen">
+       <div class="wb-kicker">BUILT AROUND THE READER</div>
+       <h2>Your interests.<br> Your briefing<span>.</span></h2>
+       <p class="wb-lead">Shape the news experience around the subjects you follow and the places you want to understand.</p>
+       <div class="wb-pref-list"><span>✦ &nbsp; Technology &amp; AI</span><span>✦ &nbsp; Business &amp; Economy</span><span>✦ &nbsp; Science &amp; Education</span><span>✦ &nbsp; World Affairs</span></div>
+       <div class="wb-callout"><b>YOUR WORLD, YOUR WAY</b><small>Choose topics that matter to you. Refine your reading experience over time.</small></div>
+      </div>
+      <span class="slide-caption">03 · PERSONALIZED TOPICS &amp; INTERESTS</span>
      </div>
      <div class="project-slide" data-slide-panel="3">
-      <img class="worldbrief-shot" src="assets/worldbrief/04-language-region.jpg" alt="WorldBrief Language and Region settings screen">
-      <span class="slide-caption">04 · CHOOSE COUNTRY &amp; LANGUAGE</span>
+      <div class="wb-screen">
+       <div class="wb-kicker">A MORE PERSONAL NEWS EXPERIENCE</div>
+       <h2>Choose your<br>language &amp; region<span>.</span></h2>
+       <p class="wb-lead">Set your preferred country and reading language to make the experience feel relevant to your part of the world.</p>
+       <div class="wb-setting"><span>YOUR REGION</span><strong>Choose a country <i>↗</i></strong></div>
+       <div class="wb-setting"><span>READING LANGUAGE</span><strong>Select your language <i>↗</i></strong></div>
+       <div class="wb-footer-note">A GLOBAL PERSPECTIVE, WITH A LOCAL POINT OF VIEW.</div>
+      </div>
+      <span class="slide-caption">04 · COUNTRY &amp; LANGUAGE PREFERENCES</span>
      </div>
     </div>
-    <div class="carousel-controls" aria-label="Choose WorldBrief screenshot">
-     <button class="carousel-arrow prev" type="button" aria-label="Previous screenshot">‹</button>
+    <div class="carousel-controls" aria-label="Choose WorldBrief overview">
+     <button class="carousel-arrow prev" type="button" aria-label="Previous overview">‹</button>
      <div class="carousel-dots">
-      <button class="carousel-dot active" type="button" data-slide-to="0" aria-label="Show homepage screenshot"></button>
-      <button class="carousel-dot" type="button" data-slide-to="1" aria-label="Show sign in screenshot"></button>
-      <button class="carousel-dot" type="button" data-slide-to="2" aria-label="Show preferences screenshot"></button>
-      <button class="carousel-dot" type="button" data-slide-to="3" aria-label="Show language and region screenshot"></button>
+      <button class="carousel-dot active" type="button" data-slide-to="0" aria-label="Show homepage overview"></button>
+      <button class="carousel-dot" type="button" data-slide-to="1" aria-label="Show global coverage overview"></button>
+      <button class="carousel-dot" type="button" data-slide-to="2" aria-label="Show personalization overview"></button>
+      <button class="carousel-dot" type="button" data-slide-to="3" aria-label="Show language and region overview"></button>
      </div>
-     <button class="carousel-arrow next" type="button" aria-label="Next screenshot">›</button>
+     <button class="carousel-arrow next" type="button" aria-label="Next overview">›</button>
     </div>
    </div>
    <div class="project-info">
-    <span class="project-category">AI / News &amp; Information</span>
+    <span class="project-category">GLOBAL NEWS / PERSONALIZATION</span>
     <h3>WorldBrief</h3>
-    <p>A personalized global news platform that brings together public affairs, world coverage and reader-selected interests. Explore the real product screens to see its news experience, account flow and personalization settings.</p>
+    <p>A personalized global news platform designed to make important stories easier to discover. Explore world coverage, follow topics that matter, and shape your reading experience by country and language.</p>
     <div class="tech-tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>Vercel</span></div>
     <div class="project-bottom">
      <span class="like-btn" aria-label="Featured project">✦ &nbsp; Personal Project</span>
