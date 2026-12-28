@@ -1,79 +1,89 @@
 # Aman Kumar Jha — Developer Portfolio
 
 <p align="center">
-  <strong>Personal portfolio showcasing my learning journey, projects, and interests in technology.</strong>
+  <strong>Personal portfolio showcasing selected projects, technical interests, and the work I’m building.</strong>
 </p>
 
 <p align="center">
   <a href="https://amanjha-x07.github.io/aman-portfolio/"><strong>View Live Portfolio ↗</strong></a> ·
-  <a href="https://about-me-peach-two.vercel.app/">About Me</a> ·
-  <a href="https://github.com/amanjha-x07">GitHub Profile</a>
+  <a href="https://github.com/amanjha-x07">GitHub Profile</a> ·
+  <a href="https://www.linkedin.com/in/aman-kumar-jha07/">LinkedIn</a>
 </p>
 
 ---
 
 ## Overview
 
-This repository contains my personal portfolio website. It introduces me, highlights selected work, and provides ways to connect.
+I’m **Aman Kumar Jha**, a B.Tech student in Artificial Intelligence and Machine Learning at **IES College of Technology, Bhopal**.
 
-I’m **Aman Kumar Jha**, a B.Tech Artificial Intelligence and Machine Learning student at **IES College of Technology, Bhopal**. I’m currently building my skills across programming, web development, and practical AI applications.
+This repository contains my personal portfolio website. It introduces me and presents two selected projects through an interactive project showcase.
 
-## Live Website
+## Featured Projects
 
-**[Open Portfolio](https://amanjha-x07.github.io/aman-portfolio/)**
+### 1. StudyMate AI
 
-The portfolio is published with **GitHub Pages**.
+An AI-powered learning assistant designed to support students with explanations, question solving, smart notes, quizzes, and adaptive practice.
 
-## Featured Project
+- **Live Demo:** [StudyMate AI](https://studymate-ai-7tkj.onrender.com)
+- **Project Repository:** [studymate-ai-project](https://github.com/amanjha-x07/studymate-ai-project)
+- **Project Details:** [Devpost](https://devpost.com/amanj8547)
+- **Showcase identity:** Light, clean learning-interface previews.
 
-### StudyMate AI
+### 2. WorldBrief
 
-An AI-powered study assistant project designed around learning support.
+A personalized global news platform built to help readers explore important stories, regional coverage, and topics through their selected country, language, and interests.
 
-- **Live application:** [studymate-ai-7tkj.onrender.com](https://studymate-ai-7tkj.onrender.com)
-- **Source code:** [studymate-ai-project](https://github.com/amanjha-x07/studymate-ai-project)
-- **Project details:** [Devpost](https://devpost.com/amanj8547)
+- **Live Demo:** [WorldBrief](https://global-news-ai-tau.vercel.app)
+- **Project Repository:** [global-news-ai](https://github.com/amanjha-x07/global-news-ai)
+- **Showcase identity:** Editorial-inspired cream, charcoal, and red visual theme.
 
-## Portfolio Highlights
+## Portfolio Features
 
-- Personal introduction and profile
-- Selected project showcase
-- Technology and skills overview
-- Contact and social links
-- Responsive, dark-themed visual design
+- Responsive project showcase with a dedicated preview and information area for each project.
+- Project preview carousels with navigation arrows and slide indicators.
+- **All Projects** and **Favorites** filters.
+- Project search by title and related keywords.
+- Like buttons for both projects, with favorite state saved in the browser when local storage is available.
+- Project statistics and direct links to live demos and source repositories.
+- Personal introduction, social links, and contact section.
+
+## Design
+
+The portfolio uses its own dark visual theme with warm gold accents. The project previews retain each product’s separate identity:
+
+- **StudyMate AI:** light learning-product interface.
+- **WorldBrief:** cream-and-red editorial news interface.
+
+The project showcase adapts to smaller screens, stacking each preview above its project information.
 
 ## Technology
 
-The published portfolio is implemented as a standalone HTML page with CSS and JavaScript in the repository.
+The portfolio itself is a static website built with:
 
-Related technologies I’m learning and using across my projects include:
+- HTML
+- CSS
+- JavaScript
 
-- Python and Java
-- React and TypeScript
-- Node.js and Firebase
-- Git and GitHub
-- Generative AI
-
-## Related Links
-
-| Resource | Link |
-|---|---|
-| Live Portfolio | [Open website](https://amanjha-x07.github.io/aman-portfolio/) |
-| About Me | [Open profile](https://about-me-peach-two.vercel.app/) |
-| GitHub | [@amanjha-x07](https://github.com/amanjha-x07) |
-| LinkedIn | [Aman Kumar Jha](https://www.linkedin.com/in/aman-kumar-jha07/) |
-| Devpost | [amanj8547](https://devpost.com/amanj8547) |
-| Kaggle | [amanjhax007](https://www.kaggle.com/amanjhax007) |
+The showcased projects use their own technology stacks, including React, TypeScript, Next.js, Firebase, Supabase, and Vercel.
 
 ## Run Locally
 
-This repository is a static website. You can preview it by opening `index.html` in a browser, or by using a local static file server.
+1. Clone this repository:
+   `git clone https://github.com/amanjha-x07/aman-portfolio.git`
+2. Open the repository folder.
+3. Open `index.html` in a browser, or serve the folder using any local static web server.
 
-No package installation or build step is required for the current version.
+No package installation or build step is required for the current static portfolio.
 
-## Contact
+## Links
 
-For professional networking, collaboration, or project discussions, connect with me on [LinkedIn](https://www.linkedin.com/in/aman-kumar-jha07/).
+| Resource | Link |
+|---|---|
+| Live Portfolio | [amanjha-x07.github.io/aman-portfolio](https://amanjha-x07.github.io/aman-portfolio/) |
+| GitHub Profile | [@amanjha-x07](https://github.com/amanjha-x07) |
+| LinkedIn | [Aman Kumar Jha](https://www.linkedin.com/in/aman-kumar-jha07/) |
+| StudyMate AI | [Live Demo](https://studymate-ai-7tkj.onrender.com) |
+| WorldBrief | [Live Demo](https://global-news-ai-tau.vercel.app) |
 
 ---
 
