@@ -474,6 +474,39 @@ html{scroll-padding-bottom:18px}
  .stat-card{padding:13px 6px}
 }
 
+
+/* Hami Parsa reference layout: full-width project rows with a 50/50 preview + details split */
+@media(min-width:900px){
+ .project-list{grid-template-columns:minmax(0,1fr);gap:28px}
+ .project-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;border-radius:24px}
+ .project-card .project-preview,
+ .project-card .project-preview.project-carousel,
+ .project-card .project-preview.worldbrief-carousel{height:auto;min-height:0;aspect-ratio:16/10;align-self:stretch;border-bottom:0;border-right:1px solid #24211c;display:flex;flex-direction:column}
+ .project-card .carousel-stage{flex:1;min-height:0}
+ .project-card .project-info{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3vw,42px)}
+ .project-card .project-info h3{font-size:clamp(25px,2.6vw,36px);margin:12px 0}
+ .project-card .project-info>p{font-size:clamp(12px,1.05vw,15px);line-height:1.8}
+ .project-card .project-info .wb-description{font-size:clamp(12px,1.05vw,15px)}
+ .project-card .project-bottom{margin-top:auto;padding-top:24px;flex-wrap:wrap}
+ .project-card .project-links{flex-wrap:wrap}
+}
+@media(max-width:899px){
+ .project-list{grid-template-columns:minmax(0,1fr)}
+ .project-card{display:flex;flex-direction:column}
+ .project-card .project-preview,
+ .project-card .project-preview.project-carousel,
+ .project-card .project-preview.worldbrief-carousel{height:auto;min-height:0;aspect-ratio:16/9;display:flex;flex-direction:column}
+ .project-card .carousel-stage{flex:1;min-height:0}
+ .project-card .project-info{display:flex;flex-direction:column;padding:20px}
+}
+.project-card{border-radius:22px;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.project-card:hover{border-color:#e5a04455;box-shadow:0 22px 55px #0009,0 0 28px #e5a0440c}
+.project-carousel{touch-action:pan-y;cursor:grab}
+.project-carousel:active{cursor:grabbing}
+.project-card .project-info{min-width:0}
+.project-card .project-links a{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.project-card{transition:none}}
+
 </style>
 </head>
 <body>
@@ -724,6 +757,12 @@ document.querySelectorAll(".project-carousel").forEach(carousel=>{
  const count=carousel.querySelector(".slide-count b");let current=0;
  function showSlide(index){current=(index+panels.length)%panels.length;panels.forEach((panel,i)=>panel.classList.toggle("active",i===current));dots.forEach((dot,i)=>{dot.classList.toggle("active",i===current);dot.setAttribute("aria-current",i===current?"true":"false")});if(count)count.textContent=String(current+1).padStart(2,"0");carousel.dataset.slide=String(current)}
  dots.forEach(dot=>dot.addEventListener("click",()=>showSlide(Number(dot.dataset.slideTo))));
+
+ let pointerStartX=null;
+ carousel.addEventListener("pointerdown",event=>{if(event.target.closest("button"))return;pointerStartX=event.clientX;},{passive:true});
+ carousel.addEventListener("pointerup",event=>{if(pointerStartX===null)return;const delta=event.clientX-pointerStartX;pointerStartX=null;if(Math.abs(delta)>45)showSlide(current+(delta<0?1:-1));},{passive:true});
+ carousel.addEventListener("pointercancel",()=>{pointerStartX=null;},{passive:true});
+
  carousel.querySelector(".prev")?.addEventListener("click",()=>showSlide(current-1));
  carousel.querySelector(".next")?.addEventListener("click",()=>showSlide(current+1));
 });
