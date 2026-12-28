@@ -311,6 +311,18 @@ html{scroll-padding-bottom:18px}
 .project-slide .mock-tip{background:#f5f7fa!important;color:#596273!important;border:1px solid #e8ebef!important}
 .project-slide .mock-option{background:#fff!important;border-color:#e1e5eb!important;color:#465164!important}
 .project-slide .mock-option.selected{background:#fff8e9!important;border-color:#e8c98c!important;color:#805414!important}
+
+/* WorldBrief — authentic product screenshots */
+.worldbrief-carousel{height:370px;background:#f7f4ee;border-color:#d8d0c5}
+.worldbrief-carousel .preview-top{background:#171717;color:#eee;border-bottom-color:#2a2520}
+.worldbrief-carousel .carousel-stage{background:#f7f4ee}
+.worldbrief-carousel .project-slide{padding:8px 12px 36px}
+.worldbrief-shot{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;box-shadow:0 5px 22px #0002}
+.worldbrief-carousel .slide-caption{bottom:34px;color:#84343a;background:#f7f4ee;padding:2px 6px;border-radius:4px;font-size:6px}
+.worldbrief-carousel .carousel-controls{bottom:7px}
+@media(min-width:700px){.worldbrief-carousel{height:470px}.worldbrief-carousel .slide-caption{font-size:7px}}
+@media(max-width:370px){.worldbrief-carousel{height:340px}}
+
 </style>
 </head>
 <body>
@@ -427,20 +439,42 @@ html{scroll-padding-bottom:18px}
    </div>
   </article>
   <article class="project-card" data-title="worldbrief global news personalized news next.js typescript supabase vercel">
-   <div class="project-preview">
-    <span class="featured-tag">✦ &nbsp; Featured</span>
-    <div class="preview-top"><span>◉ &nbsp; WORLDBRIEF</span><span>GLOBAL NEWS</span><span>⌗ &nbsp; WEB APP</span></div>
-    <div class="studymate-screen" style="background:radial-gradient(circle at 50% 35%,#243b55 0%,#111827 48%,#080b12 100%)">
-     <div class="studymate-mark" style="background:linear-gradient(135deg,#7dd3fc,#2563eb);color:#071426">W</div>
-     <h3>World<span>Brief</span></h3>
-     <p>The world is moving. Stay informed.</p>
-     <div class="preview-pills"><span>Personalized News</span><span>Global Coverage</span><span>Multiple Languages</span></div>
+   <div class="project-preview project-carousel worldbrief-carousel" data-slide="0" aria-label="WorldBrief real product screenshots carousel">
+    <span class="featured-tag">✦ &nbsp; Featured Project</span>
+    <div class="preview-top"><span>◉ &nbsp; WORLDBRIEF</span><span class="slide-count"><b>01</b> / 04</span><span>GLOBAL NEWS</span></div>
+    <div class="carousel-stage">
+     <div class="project-slide active" data-slide-panel="0">
+      <img class="worldbrief-shot" src="assets/worldbrief/01-worldbrief-homepage.jpg" alt="WorldBrief public homepage showing Top Stories and latest news">
+      <span class="slide-caption">01 · PUBLIC HOMEPAGE &amp; TOP STORIES</span>
+     </div>
+     <div class="project-slide" data-slide-panel="1">
+      <img class="worldbrief-shot" src="assets/worldbrief/02-worldbrief-sign-in.jpg" alt="WorldBrief sign in and create account screen">
+      <span class="slide-caption">02 · SIGN IN &amp; CREATE ACCOUNT</span>
+     </div>
+     <div class="project-slide" data-slide-panel="2">
+      <img class="worldbrief-shot" src="assets/worldbrief/03-preferences-interests.jpg" alt="WorldBrief Preferences and Interests screen">
+      <span class="slide-caption">03 · PERSONALIZE YOUR NEWS INTERESTS</span>
+     </div>
+     <div class="project-slide" data-slide-panel="3">
+      <img class="worldbrief-shot" src="assets/worldbrief/04-language-region.jpg" alt="WorldBrief Language and Region settings screen">
+      <span class="slide-caption">04 · CHOOSE COUNTRY &amp; LANGUAGE</span>
+     </div>
+    </div>
+    <div class="carousel-controls" aria-label="Choose WorldBrief screenshot">
+     <button class="carousel-arrow prev" type="button" aria-label="Previous screenshot">‹</button>
+     <div class="carousel-dots">
+      <button class="carousel-dot active" type="button" data-slide-to="0" aria-label="Show homepage screenshot"></button>
+      <button class="carousel-dot" type="button" data-slide-to="1" aria-label="Show sign in screenshot"></button>
+      <button class="carousel-dot" type="button" data-slide-to="2" aria-label="Show preferences screenshot"></button>
+      <button class="carousel-dot" type="button" data-slide-to="3" aria-label="Show language and region screenshot"></button>
+     </div>
+     <button class="carousel-arrow next" type="button" aria-label="Next screenshot">›</button>
     </div>
    </div>
    <div class="project-info">
     <span class="project-category">AI / News &amp; Information</span>
     <h3>WorldBrief</h3>
-    <p>A personalized global news platform designed to help readers explore news by country, language and interests, with a focus on publisher-linked stories and a more informed view of world events.</p>
+    <p>A personalized global news platform that brings together public affairs, world coverage and reader-selected interests. Explore the real product screens to see its news experience, account flow and personalization settings.</p>
     <div class="tech-tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>Vercel</span></div>
     <div class="project-bottom">
      <span class="like-btn" aria-label="Featured project">✦ &nbsp; Personal Project</span>
