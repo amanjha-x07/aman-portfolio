@@ -356,20 +356,32 @@ html{scroll-padding-bottom:18px}
 @media(max-width:370px){.worldbrief-carousel{height:350px}.wb-screen{padding:12px}.wb-screen h2{font-size:23px}.wb-topic-grid>div{min-height:50px}.wb-bottomline{gap:7px}}
 
 
-/* WorldBrief project details — match its cream, charcoal and red editorial identity */
-.worldbrief-info{background:#f7f5ef;color:#252525;border-top:1px solid #e6e0d6}
-.worldbrief-info .project-category{background:#eeeae1;border:1px solid #ddd6ca;color:#8f3438;border-radius:2px;font:7px "DM Mono",monospace;letter-spacing:.7px;padding:7px 9px}
-.worldbrief-info h3{font-family:Georgia,"Times New Roman",serif;font-size:27px;letter-spacing:-.8px;color:#242424;margin:13px 0 8px}
-.worldbrief-info .wb-title-dot{color:#b52d36}
-.worldbrief-info .wb-description{max-width:650px;color:#555047;font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:1.8}
-.wb-info-note{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:17px;color:#8b3439;font:7px "DM Mono",monospace;letter-spacing:.7px}
-.wb-info-note i{width:3px;height:3px;border-radius:50%;background:#b52d36}
-.worldbrief-info .tech-tags span{background:#eeece5;border:1px solid #ded9cf;color:#514c44;border-radius:2px}
-.worldbrief-info .project-bottom{border-top:1px solid #e2ddd3;padding-top:16px}
-.worldbrief-info .like-btn{color:#8b3439}
-.worldbrief-info .project-link{background:#282725;color:#f7f5ef;border:1px solid #282725;border-radius:2px}
-.worldbrief-info .project-link.github{background:#b52d36;border-color:#b52d36;color:#fff}
-@media(min-width:700px){.worldbrief-info h3{font-size:32px}.worldbrief-info .wb-description{font-size:14px}}
+/* Keep both project cards consistent with the portfolio's dark charcoal + warm gold system.
+   Each carousel preview keeps the visual identity of its own product. */
+.worldbrief-info{background:#0d0d0d;color:var(--text);border-top:1px solid #24211c}
+.worldbrief-info .project-category{background:#151515;border:1px solid #29231b;color:#d9a35c;border-radius:15px;font:8px Manrope;letter-spacing:0;padding:5px 9px}
+.worldbrief-info h3{font-family:Manrope,Arial,sans-serif;font-size:16px;font-weight:800;letter-spacing:-.3px;color:#eeeae5;margin:11px 0 7px}
+.worldbrief-info .wb-title-dot{color:#e5a044}
+.worldbrief-info .wb-description{max-width:570px;color:#99948d;font-family:Manrope,Arial,sans-serif;font-size:10px;line-height:1.7}
+.wb-info-note{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px;color:#d9a35c;font:7px "DM Mono",monospace;letter-spacing:.7px}
+.wb-info-note i{width:3px;height:3px;border-radius:50%;background:#e5a044}
+.worldbrief-info .tech-tags span{background:#171717;border:1px solid #242424;color:#aaa;border-radius:20px}
+.worldbrief-info .project-bottom{border-top:0;padding-top:0}
+.worldbrief-info .like-btn{color:#d9a35c}
+.worldbrief-info .project-link{background:#242424;color:#eee;border:1px solid #303030;border-radius:11px}
+.worldbrief-info .project-link.github{background:#242424;border-color:#303030;color:#eee}
+@media(min-width:700px){
+ .worldbrief-info h3{font-size:20px}
+ .worldbrief-info .wb-description{font-size:12px}
+}
+@media(min-width:900px){
+ .project-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
+ .project-card{display:flex;flex-direction:column;min-width:0}
+ .project-card .project-preview{flex:0 0 390px}
+ .project-card .worldbrief-carousel{height:390px}
+ .project-card .project-info{display:flex;flex:1;flex-direction:column}
+ .project-card .project-bottom{margin-top:auto;padding-top:22px}
+}
 
 </style>
 </head>
