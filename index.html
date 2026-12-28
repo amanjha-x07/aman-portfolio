@@ -355,6 +355,22 @@ html{scroll-padding-bottom:18px}
 @media(min-width:700px){.worldbrief-carousel{height:470px}.wb-screen{padding:24px 28px}.wb-screen h2{font-size:37px}.wb-lead{font-size:10px}.wb-masthead>span{font-size:21px}.wb-topic-grid>div{min-height:69px;padding:11px}.wb-topic-grid strong{font-size:13px}.wb-setting{padding:12px}.wb-setting strong{font-size:14px}.wb-story strong{font-size:18px}.worldbrief-carousel .slide-caption{font-size:7px}}
 @media(max-width:370px){.worldbrief-carousel{height:350px}.wb-screen{padding:12px}.wb-screen h2{font-size:23px}.wb-topic-grid>div{min-height:50px}.wb-bottomline{gap:7px}}
 
+
+/* WorldBrief project details — match its cream, charcoal and red editorial identity */
+.worldbrief-info{background:#f7f5ef;color:#252525;border-top:1px solid #e6e0d6}
+.worldbrief-info .project-category{background:#eeeae1;border:1px solid #ddd6ca;color:#8f3438;border-radius:2px;font:7px "DM Mono",monospace;letter-spacing:.7px;padding:7px 9px}
+.worldbrief-info h3{font-family:Georgia,"Times New Roman",serif;font-size:27px;letter-spacing:-.8px;color:#242424;margin:13px 0 8px}
+.worldbrief-info .wb-title-dot{color:#b52d36}
+.worldbrief-info .wb-description{max-width:650px;color:#555047;font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:1.8}
+.wb-info-note{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:17px;color:#8b3439;font:7px "DM Mono",monospace;letter-spacing:.7px}
+.wb-info-note i{width:3px;height:3px;border-radius:50%;background:#b52d36}
+.worldbrief-info .tech-tags span{background:#eeece5;border:1px solid #ded9cf;color:#514c44;border-radius:2px}
+.worldbrief-info .project-bottom{border-top:1px solid #e2ddd3;padding-top:16px}
+.worldbrief-info .like-btn{color:#8b3439}
+.worldbrief-info .project-link{background:#282725;color:#f7f5ef;border:1px solid #282725;border-radius:2px}
+.worldbrief-info .project-link.github{background:#b52d36;border-color:#b52d36;color:#fff}
+@media(min-width:700px){.worldbrief-info h3{font-size:32px}.worldbrief-info .wb-description{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -535,10 +551,11 @@ html{scroll-padding-bottom:18px}
      <button class="carousel-arrow next" type="button" aria-label="Next overview">›</button>
     </div>
    </div>
-   <div class="project-info">
-    <span class="project-category">GLOBAL NEWS / PERSONALIZATION</span>
-    <h3>WorldBrief</h3>
-    <p>A personalized global news platform designed to make important stories easier to discover. Explore world coverage, follow topics that matter, and shape your reading experience by country and language.</p>
+   <div class="project-info worldbrief-info">
+    <span class="project-category">WORLD NEWS · PERSONALIZED FOR YOU</span>
+    <h3>WorldBrief<span class="wb-title-dot">.</span></h3>
+    <p class="wb-description">The world is moving. Stay informed. Discover the stories shaping our world, explore perspectives across regions, and make your daily reading experience more relevant through the country, language and topics you choose.</p>
+    <div class="wb-info-note"><span>WORLD</span><i></i><span>YOUR EDITION</span><i></i><span>MORE CONTEXT</span></div>
     <div class="tech-tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>Vercel</span></div>
     <div class="project-bottom">
      <span class="like-btn" aria-label="Featured project">✦ &nbsp; Personal Project</span>
