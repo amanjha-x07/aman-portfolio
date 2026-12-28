@@ -507,6 +507,50 @@ html{scroll-padding-bottom:18px}
 .project-card .project-links a{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.project-card{transition:none}}
 
+
+/* Visibility and layout correction: always render the complete project information panel */
+.project-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:30px!important}
+.project-card{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;overflow:hidden!important}
+.project-card>.project-preview{width:100%;min-width:0;min-height:0}
+.project-card>.project-info{
+ display:flex!important;
+ flex:initial!important;
+ flex-direction:column!important;
+ justify-content:flex-start!important;
+ align-items:stretch!important;
+ position:relative!important;
+ z-index:2!important;
+ visibility:visible!important;
+ opacity:1!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:0!important;
+ height:auto!important;
+ padding:28px!important;
+ background:#101010!important;
+ color:#f4f1eb!important;
+ border:0!important;
+}
+.project-card>.project-info .project-category{display:inline-flex!important;align-self:flex-start!important;visibility:visible!important}
+.project-card>.project-info h3{display:block!important;visibility:visible!important;opacity:1!important;color:#f7f4ef!important;font-size:clamp(25px,3vw,34px)!important;line-height:1.15!important;margin:14px 0 10px!important}
+.project-card>.project-info>p{display:block!important;visibility:visible!important;opacity:1!important;color:#c2bdb5!important;font-size:14px!important;line-height:1.8!important;max-width:650px!important;margin:0!important}
+.project-card>.project-info .tech-tags{display:flex!important;visibility:visible!important;opacity:1!important;flex-wrap:wrap!important;gap:8px!important;margin-top:18px!important}
+.project-card>.project-info .project-bottom{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;flex-wrap:wrap!important;margin-top:24px!important;padding-top:18px!important;border-top:1px solid #ffffff20!important}
+.project-card>.project-info .project-links{display:flex!important;visibility:visible!important;flex-wrap:wrap!important;gap:9px!important}
+.project-card>.project-info .like-btn,.project-card>.project-info .project-link{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+.project-card>.project-info .wb-info-note{display:flex!important;visibility:visible!important}
+@media(min-width:900px){
+ .project-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .project-card>.project-preview{height:auto!important;min-height:390px!important;aspect-ratio:16/10!important;display:flex!important;flex-direction:column!important;border:0!important;border-right:1px solid #29251f!important}
+ .project-card>.project-preview .carousel-stage{flex:1!important;min-height:0!important}
+ .project-card>.project-info{min-height:390px!important;padding:clamp(26px,3vw,42px)!important}
+}
+@media(max-width:899px){
+ .project-card{grid-template-columns:minmax(0,1fr)!important}
+ .project-card>.project-preview{height:auto!important;min-height:0!important;aspect-ratio:16/9!important}
+ .project-card>.project-info{min-height:0!important;padding:22px!important}
+}
+
 </style>
 </head>
 <body>
