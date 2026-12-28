@@ -383,6 +383,20 @@ html{scroll-padding-bottom:18px}
  .project-card .project-bottom{margin-top:auto;padding-top:22px}
 }
 
+
+/* Project-specific preview identities: StudyMate stays light; WorldBrief stays editorial. */
+.project-slide .mock-app{background:#fff;border:1px solid #e5e7eb;color:#273142;box-shadow:0 8px 22px #0002}
+.project-slide .mock-app-head{border-bottom-color:#e8ebf0;color:#273142}
+.project-slide .mock-app-head em{color:#6254d8}
+.project-slide .mock-app-head span{background:#f2f1ff;color:#6254d8}
+.project-slide .mock-label{color:#6558c9}
+.project-slide .mock-question{background:#f7f8fc;border:1px solid #e7e9f0;color:#30394a}
+.project-slide .mock-option{background:#fff;border:1px solid #e6e8ef;color:#465064}
+.project-slide .mock-option.selected{background:#f3f1ff;border-color:#d8d2ff;color:#4e43a8}
+.project-slide .mock-answer{background:#f8f9fc;border-left:3px solid #7164d8;color:#4b5565}
+.project-slide .mock-tip{background:#f2f7ff;border:1px solid #dce9fb;color:#526b91}
+@media(min-width:900px){.project-card .project-preview{flex-basis:390px}.project-card .worldbrief-carousel{flex-basis:390px}}
+
 </style>
 </head>
 <body>
@@ -439,7 +453,7 @@ html{scroll-padding-bottom:18px}
   </div>
  </div>
  <div class="project-list" id="projectList">
-  <article class="project-card" data-title="studymate ai learning assistant react typescript firebase gemini">
+  <article class="project-card" data-favorite="studymate" data-title="studymate ai learning assistant react typescript firebase gemini education learning notes quiz">
    <div class="project-preview project-carousel" data-slide="0" aria-label="StudyMate AI project preview carousel">
     <span class="featured-tag">★ &nbsp; Featured</span>
     <div class="preview-top"><span>◉ &nbsp; STUDYMATE AI</span><span class="slide-count"><b>01</b> / 03</span><span>⌗ &nbsp; APP</span></div>
@@ -498,7 +512,7 @@ html{scroll-padding-bottom:18px}
     </div>
    </div>
   </article>
-  <article class="project-card" data-title="worldbrief global news personalized news next.js typescript supabase vercel">
+  <article class="project-card" data-favorite="worldbrief" data-title="worldbrief global news personalized news next.js typescript supabase vercel journalism current affairs world news">
    <div class="project-preview project-carousel worldbrief-carousel" data-slide="0" aria-label="WorldBrief product overview carousel">
     <span class="featured-tag">✦ &nbsp; Featured Project</span>
     <div class="preview-top"><span>◉ &nbsp; WORLDBRIEF</span><span class="slide-count"><b>01</b> / 04</span><span>THE WORLD, IN CONTEXT</span></div>
@@ -570,7 +584,7 @@ html{scroll-padding-bottom:18px}
     <div class="wb-info-note"><span>WORLD</span><i></i><span>YOUR EDITION</span><i></i><span>MORE CONTEXT</span></div>
     <div class="tech-tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>Vercel</span></div>
     <div class="project-bottom">
-     <span class="like-btn" aria-label="Featured project">✦ &nbsp; Personal Project</span>
+     <button class="like-btn" type="button" aria-pressed="false" data-favorite="worldbrief">♥ &nbsp; Like <span class="like-count">0</span></button>
      <div class="project-links"><a class="project-link" href="https://global-news-ai-tau.vercel.app" target="_blank" rel="noreferrer">🌐 &nbsp; Live Demo</a><a class="project-link github" href="https://github.com/amanjha-x07/global-news-ai" target="_blank" rel="noreferrer" aria-label="GitHub repository">⌘</a></div>
     </div>
    </div>
@@ -639,26 +653,34 @@ document.querySelectorAll(".project-carousel").forEach(carousel=>{
 
 const projectSearch=document.getElementById("projectSearch");
 const projectCards=[...document.querySelectorAll(".project-card")];
-const likeButton=document.querySelector(".like-btn");
+const likeButtons=[...document.querySelectorAll(".like-btn[data-favorite]")];
 const projectEmpty=document.getElementById("projectEmpty");
 const favoriteStat=document.getElementById("favoriteStat");
 const favoriteFilter=document.querySelector('.filter-btn[data-filter="favorites"]');
-let isFavorite=false;
-try{isFavorite=localStorage.getItem("amanPortfolioStudyMateFavorite")==="true"}catch(error){}
+const favorites={studymate:false,worldbrief:false};
+try{
+ favorites.studymate=localStorage.getItem("amanPortfolioStudyMateFavorite")==="true";
+ favorites.worldbrief=localStorage.getItem("amanPortfolioWorldBriefFavorite")==="true";
+}catch(error){}
 function syncFavoriteUI(){
- if(!likeButton)return;
- likeButton.classList.toggle("liked",isFavorite);
- likeButton.setAttribute("aria-pressed",String(isFavorite));
- likeButton.querySelector(".like-count").textContent=isFavorite?"1":"0";
- if(favoriteStat)favoriteStat.textContent=isFavorite?"1":"0";
+ likeButtons.forEach(button=>{
+  const key=button.dataset.favorite;
+  const liked=Boolean(favorites[key]);
+  button.classList.toggle("liked",liked);
+  button.setAttribute("aria-pressed",String(liked));
+  const count=button.querySelector(".like-count");
+  if(count)count.textContent=liked?"1":"0";
+ });
+ if(favoriteStat)favoriteStat.textContent=String(Object.values(favorites).filter(Boolean).length);
 }
 function updateProjectVisibility(){
  const query=(projectSearch?.value||"").trim().toLowerCase();
  const favoritesOnly=favoriteFilter?.classList.contains("active");
  let anyVisible=false;
- projectCards.forEach((card,index)=>{
+ projectCards.forEach(card=>{
+  const key=card.dataset.favorite;
   const matchesSearch=(card.dataset.title||"").includes(query);
-  const favoriteMatch=!favoritesOnly||(index===0&&isFavorite);
+  const favoriteMatch=!favoritesOnly||Boolean(favorites[key]);
   const visible=matchesSearch&&favoriteMatch;
   card.hidden=!visible;
   if(visible)anyVisible=true;
@@ -674,12 +696,13 @@ document.querySelectorAll(".filter-btn").forEach(btn=>btn.addEventListener("clic
  updateProjectVisibility();
 }));
 projectSearch?.addEventListener("input",updateProjectVisibility);
-likeButton?.addEventListener("click",()=>{
- isFavorite=!isFavorite;
- try{localStorage.setItem("amanPortfolioStudyMateFavorite",String(isFavorite))}catch(error){}
+likeButtons.forEach(button=>button.addEventListener("click",()=>{
+ const key=button.dataset.favorite;
+ favorites[key]=!favorites[key];
+ try{localStorage.setItem(key==="studymate"?"amanPortfolioStudyMateFavorite":"amanPortfolioWorldBriefFavorite",String(favorites[key]))}catch(error){}
  syncFavoriteUI();
  updateProjectVisibility();
-});
+}));
 syncFavoriteUI();
 updateProjectVisibility();
 
