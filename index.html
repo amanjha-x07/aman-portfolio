@@ -398,158 +398,50 @@ html{scroll-padding-bottom:18px}
 @media(min-width:900px){.project-card .project-preview{flex-basis:390px}.project-card .worldbrief-carousel{flex-basis:390px}}
 
 
-/* Hami reference layout: one full-width project row, image left and details right */
-.projects-section{max-width:1024px;padding-top:48px}
-.projects-section:before{
- background:
-  radial-gradient(circle at 18% 18%,#fb923c12,transparent 34%),
-  radial-gradient(circle at 82% 78%,#fb923c0d,transparent 38%),
-  linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
- background-size:auto,auto,64px 64px,64px 64px;
-}
-.corner-frame{border:0}
-.corner-frame:before,.corner-frame:after{content:"";position:absolute;width:52px;height:52px;border-color:#8a572d55;border-style:solid}
-.corner-frame:before{top:0;left:0;border-width:1px 0 0 1px}
-.corner-frame:after{top:0;right:0;border-width:1px 1px 0 0}
-.section-heading{padding-top:18px}
-.section-heading h2{font-size:clamp(38px,5vw,56px);letter-spacing:-2px}
-.section-heading p{font-size:13px}
-.project-controls{gap:16px;margin:28px auto 40px}
-.filter-btn{padding:10px 19px;font-size:12px;border-radius:12px;transition:all .25s}
-.filter-btn:hover{border-color:#76502a;color:#f0b66c}
-.search-wrap{width:min(100%,420px);height:44px;border-radius:12px}
-.search-wrap input{font-size:12px}
-.project-list{grid-template-columns:minmax(0,1fr);gap:30px}
-.project-card{display:grid;grid-template-columns:minmax(0,1fr);border-radius:24px;border-color:#ffffff12;box-shadow:0 18px 50px #0008}
-.project-card:hover{border-color:#fb923c55;transform:translateY(-4px)}
-.project-preview{height:auto;min-height:0;aspect-ratio:16/9;border-bottom:1px solid #ffffff12}
-.project-carousel{height:auto;min-height:0;aspect-ratio:16/9}
-.project-preview:after{background:linear-gradient(180deg,transparent 72%,#0002)}
-.project-info{padding:25px 24px 24px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-.project-info h3{font-size:clamp(23px,3vw,30px);letter-spacing:-.8px;margin:13px 0 10px}
-.project-info>p,.worldbrief-info .wb-description{font-size:13px;line-height:1.8;max-width:560px}
-.project-category{font-size:10px;padding:6px 11px}
-.tech-tags{gap:8px;margin-top:18px}
-.tech-tags span{font-size:10px;padding:7px 11px}
-.project-bottom{margin-top:28px;padding-top:20px;border-top:1px solid #ffffff12;gap:14px;flex-wrap:wrap}
-.like-btn{font-size:12px}
-.project-links{gap:9px;flex-wrap:wrap}
-.project-link{font-size:11px;padding:11px 15px;border-radius:12px}
-.project-link.github{width:42px}
-.worldbrief-info{border-top:0}
-.worldbrief-info h3{font-size:clamp(23px,3vw,30px)}
-.worldbrief-info .wb-description{font-size:13px}
-.worldbrief-info .project-bottom{border-top:1px solid #ffffff12;padding-top:20px;margin-top:28px}
-.worldbrief-carousel{height:auto;min-height:0;aspect-ratio:16/9}
-.project-stats{max-width:760px;gap:14px;margin-top:18px}
-.stat-card{padding:18px 10px;border-radius:15px}
-.stat-card strong{font-size:23px}
-.stat-card small{font-size:10px}
-.stat-caption{font-size:9px}
-@media(min-width:700px){
- .projects-section{padding:64px 28px 0}
- .project-preview,.project-carousel,.worldbrief-carousel{height:auto;min-height:0}
- .project-info{padding:30px}
- .project-info h3,.worldbrief-info h3{font-size:30px}
- .project-info>p,.worldbrief-info .wb-description{font-size:13px}
-}
+
+/* Hami-style project showcase: full-width rows, preview left, details right */
+.projects-section{width:100%;max-width:1100px;margin-inline:auto;padding:58px 28px 0;position:relative;isolation:isolate}
+.projects-section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 18% 18%,#fb923c12,transparent 34%),radial-gradient(circle at 82% 78%,#fb923c0d,transparent 38%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,64px 64px,64px 64px}
+.project-list{display:flex!important;flex-direction:column!important;gap:30px!important;width:100%;position:relative}
+.project-card{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;width:100%;min-width:0;overflow:hidden;border:1px solid #ffffff12;border-radius:24px;background:#0d0d0d;box-shadow:0 18px 50px #0008;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.project-card:hover{border-color:#fb923c55;transform:translateY(-4px);box-shadow:0 22px 55px #0009,0 0 28px #e5a0440c}
+.project-card>.project-preview{display:flex!important;flex-direction:column!important;width:100%;min-width:0;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;overflow:hidden;border:0;border-bottom:1px solid #ffffff12}
+.project-card>.project-preview .carousel-stage{flex:1;min-height:0}
+.project-card>.project-info{display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:stretch!important;position:relative;z-index:2;visibility:visible!important;opacity:1!important;width:100%;height:auto!important;min-width:0;min-height:0!important;padding:25px 24px 24px!important;background:#101010;color:#f4f1eb;border:0}
+.project-card>.project-info .project-category{display:inline-flex!important;align-self:flex-start;color:#b6afa5;background:#171717;border:1px solid #292929;border-radius:20px;padding:6px 11px;font-size:10px}
+.project-card>.project-info h3{display:block!important;visibility:visible!important;opacity:1!important;color:#f7f4ef;font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.8px;margin:13px 0 10px}
+.project-card>.project-info>p{display:block!important;visibility:visible!important;opacity:1!important;color:#c2bdb5;font-size:13px;line-height:1.8;max-width:650px;margin:0}
+.project-card>.project-info .tech-tags{display:flex!important;visibility:visible!important;opacity:1!important;flex-wrap:wrap;gap:8px;margin-top:18px}
+.project-card>.project-info .tech-tags span{font-size:10px;padding:7px 11px}
+.project-card>.project-info .wb-info-note{display:flex!important;visibility:visible!important;align-items:center;gap:10px;margin-top:18px}
+.project-card>.project-info .project-bottom{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid #ffffff20}
+.project-card>.project-info .project-links{display:flex!important;visibility:visible!important;flex-wrap:wrap;gap:9px}
+.project-card>.project-info .like-btn,.project-card>.project-info .project-link{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center}
+.project-card>.project-info .project-link{font-size:11px;padding:11px 15px;border-radius:12px}
+.project-card>.project-info .project-link.github{width:42px;justify-content:center}
+.project-stats{max-width:760px;margin:36px auto 0}
 @media(min-width:900px){
- .project-list{grid-template-columns:minmax(0,1fr);gap:32px}
- .project-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
- .project-card .project-preview{height:100%;min-height:390px;aspect-ratio:16/10;border-bottom:0;border-right:1px solid #ffffff12}
- .project-card .project-carousel,.project-card .worldbrief-carousel{height:100%;min-height:390px;aspect-ratio:auto}
- .project-card .project-info{min-height:390px;padding:34px 32px}
- .project-card .project-bottom{margin-top:30px}
- .project-card .worldbrief-info{border-top:0}
-}
-@media(max-width:520px){
- .projects-section{padding-left:14px;padding-right:14px}
- .project-info{padding:21px 18px}
- .project-info h3,.worldbrief-info h3{font-size:23px}
- .project-bottom{align-items:flex-start}
- .project-links{justify-content:flex-end}
- .project-link{padding:9px 10px;font-size:10px}
- .project-stats{gap:8px}
- .stat-card{padding:13px 6px}
-}
-
-
-/* Hami Parsa reference layout: full-width project rows with a 50/50 preview + details split */
-@media(min-width:900px){
- .project-list{grid-template-columns:minmax(0,1fr);gap:28px}
- .project-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;border-radius:24px}
- .project-card .project-preview,
- .project-card .project-preview.project-carousel,
- .project-card .project-preview.worldbrief-carousel{height:auto;min-height:0;aspect-ratio:16/10;align-self:stretch;border-bottom:0;border-right:1px solid #24211c;display:flex;flex-direction:column}
- .project-card .carousel-stage{flex:1;min-height:0}
- .project-card .project-info{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3vw,42px)}
- .project-card .project-info h3{font-size:clamp(25px,2.6vw,36px);margin:12px 0}
- .project-card .project-info>p{font-size:clamp(12px,1.05vw,15px);line-height:1.8}
- .project-card .project-info .wb-description{font-size:clamp(12px,1.05vw,15px)}
- .project-card .project-bottom{margin-top:auto;padding-top:24px;flex-wrap:wrap}
- .project-card .project-links{flex-wrap:wrap}
-}
-@media(max-width:899px){
- .project-list{grid-template-columns:minmax(0,1fr)}
- .project-card{display:flex;flex-direction:column}
- .project-card .project-preview,
- .project-card .project-preview.project-carousel,
- .project-card .project-preview.worldbrief-carousel{height:auto;min-height:0;aspect-ratio:16/9;display:flex;flex-direction:column}
- .project-card .carousel-stage{flex:1;min-height:0}
- .project-card .project-info{display:flex;flex-direction:column;padding:20px}
-}
-.project-card{border-radius:22px;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-.project-card:hover{border-color:#e5a04455;box-shadow:0 22px 55px #0009,0 0 28px #e5a0440c}
-.project-carousel{touch-action:pan-y;cursor:grab}
-.project-carousel:active{cursor:grabbing}
-.project-card .project-info{min-width:0}
-.project-card .project-links a{white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.project-card{transition:none}}
-
-
-/* Visibility and layout correction: always render the complete project information panel */
-.project-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:30px!important}
-.project-card{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;overflow:hidden!important}
-.project-card>.project-preview{width:100%;min-width:0;min-height:0}
-.project-card>.project-info{
- display:flex!important;
- flex:initial!important;
- flex-direction:column!important;
- justify-content:flex-start!important;
- align-items:stretch!important;
- position:relative!important;
- z-index:2!important;
- visibility:visible!important;
- opacity:1!important;
- width:100%!important;
- min-width:0!important;
- min-height:0!important;
- height:auto!important;
- padding:28px!important;
- background:#101010!important;
- color:#f4f1eb!important;
- border:0!important;
-}
-.project-card>.project-info .project-category{display:inline-flex!important;align-self:flex-start!important;visibility:visible!important}
-.project-card>.project-info h3{display:block!important;visibility:visible!important;opacity:1!important;color:#f7f4ef!important;font-size:clamp(25px,3vw,34px)!important;line-height:1.15!important;margin:14px 0 10px!important}
-.project-card>.project-info>p{display:block!important;visibility:visible!important;opacity:1!important;color:#c2bdb5!important;font-size:14px!important;line-height:1.8!important;max-width:650px!important;margin:0!important}
-.project-card>.project-info .tech-tags{display:flex!important;visibility:visible!important;opacity:1!important;flex-wrap:wrap!important;gap:8px!important;margin-top:18px!important}
-.project-card>.project-info .project-bottom{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;flex-wrap:wrap!important;margin-top:24px!important;padding-top:18px!important;border-top:1px solid #ffffff20!important}
-.project-card>.project-info .project-links{display:flex!important;visibility:visible!important;flex-wrap:wrap!important;gap:9px!important}
-.project-card>.project-info .like-btn,.project-card>.project-info .project-link{display:inline-flex!important;visibility:visible!important;opacity:1!important}
-.project-card>.project-info .wb-info-note{display:flex!important;visibility:visible!important}
-@media(min-width:900px){
+ .projects-section{max-width:1100px;padding:64px 32px 0}
+ .project-list{display:flex!important;flex-direction:column!important;gap:32px!important}
  .project-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
- .project-card>.project-preview{height:auto!important;min-height:390px!important;aspect-ratio:16/10!important;display:flex!important;flex-direction:column!important;border:0!important;border-right:1px solid #29251f!important}
- .project-card>.project-preview .carousel-stage{flex:1!important;min-height:0!important}
- .project-card>.project-info{min-height:390px!important;padding:clamp(26px,3vw,42px)!important}
+ .project-card>.project-preview{height:auto!important;min-height:390px!important;aspect-ratio:16/10!important;border-bottom:0;border-right:1px solid #ffffff18}
+ .project-card>.project-preview .carousel-stage{flex:1;min-height:0}
+ .project-card>.project-info{min-height:390px!important;padding:clamp(28px,3vw,42px)!important}
+ .project-card>.project-info h3{font-size:clamp(27px,2.8vw,36px)}
+ .project-card>.project-info>p{font-size:14px;line-height:1.85}
+ .project-card>.project-info .project-bottom{margin-top:auto;padding-top:24px}
 }
-@media(max-width:899px){
- .project-card{grid-template-columns:minmax(0,1fr)!important}
- .project-card>.project-preview{height:auto!important;min-height:0!important;aspect-ratio:16/9!important}
- .project-card>.project-info{min-height:0!important;padding:22px!important}
+@media(max-width:699px){
+ .projects-section{padding:48px 16px 0}
+ .section-heading h2{font-size:clamp(34px,9vw,44px)}
+ .project-card>.project-info{padding:22px 18px!important}
+ .project-card>.project-info h3{font-size:24px}
+ .project-card>.project-info>p{font-size:12px}
+ .project-card>.project-info .project-bottom{align-items:flex-start}
+ .project-card>.project-info .project-links{justify-content:flex-end}
+ .project-card>.project-info .project-link{padding:9px 10px;font-size:10px}
 }
+@media(prefers-reduced-motion:reduce){.project-card{transition:none}}
 
 </style>
 </head>
