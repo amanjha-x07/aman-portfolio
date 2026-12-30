@@ -399,49 +399,77 @@ html{scroll-padding-bottom:18px}
 
 
 
-/* Hami-style project showcase: full-width rows, preview left, details right */
-.projects-section{width:100%;max-width:1100px;margin-inline:auto;padding:58px 28px 0;position:relative;isolation:isolate}
-.projects-section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 18% 18%,#fb923c12,transparent 34%),radial-gradient(circle at 82% 78%,#fb923c0d,transparent 38%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,64px 64px,64px 64px}
-.project-list{display:flex!important;flex-direction:column!important;gap:30px!important;width:100%;position:relative}
-.project-card{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;width:100%;min-width:0;overflow:hidden;border:1px solid #ffffff12;border-radius:24px;background:#0d0d0d;box-shadow:0 18px 50px #0008;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-.project-card:hover{border-color:#fb923c55;transform:translateY(-4px);box-shadow:0 22px 55px #0009,0 0 28px #e5a0440c}
-.project-card>.project-preview{display:flex!important;flex-direction:column!important;width:100%;min-width:0;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;overflow:hidden;border:0;border-bottom:1px solid #ffffff12}
-.project-card>.project-preview .carousel-stage{flex:1;min-height:0}
-.project-card>.project-info{display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:stretch!important;position:relative;z-index:2;visibility:visible!important;opacity:1!important;width:100%;height:auto!important;min-width:0;min-height:0!important;padding:25px 24px 24px!important;background:#101010;color:#f4f1eb;border:0}
-.project-card>.project-info .project-category{display:inline-flex!important;align-self:flex-start;color:#b6afa5;background:#171717;border:1px solid #292929;border-radius:20px;padding:6px 11px;font-size:10px}
-.project-card>.project-info h3{display:block!important;visibility:visible!important;opacity:1!important;color:#f7f4ef;font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.8px;margin:13px 0 10px}
-.project-card>.project-info>p{display:block!important;visibility:visible!important;opacity:1!important;color:#c2bdb5;font-size:13px;line-height:1.8;max-width:650px;margin:0}
-.project-card>.project-info .tech-tags{display:flex!important;visibility:visible!important;opacity:1!important;flex-wrap:wrap;gap:8px;margin-top:18px}
-.project-card>.project-info .tech-tags span{font-size:10px;padding:7px 11px}
-.project-card>.project-info .wb-info-note{display:flex!important;visibility:visible!important;align-items:center;gap:10px;margin-top:18px}
-.project-card>.project-info .project-bottom{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid #ffffff20}
-.project-card>.project-info .project-links{display:flex!important;visibility:visible!important;flex-wrap:wrap;gap:9px}
-.project-card>.project-info .like-btn,.project-card>.project-info .project-link{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center}
-.project-card>.project-info .project-link{font-size:11px;padding:11px 15px;border-radius:12px}
-.project-card>.project-info .project-link.github{width:42px;justify-content:center}
-.project-stats{max-width:760px;margin:36px auto 0}
-@media(min-width:900px){
- .projects-section{max-width:1100px;padding:64px 32px 0}
- .project-list{display:flex!important;flex-direction:column!important;gap:32px!important}
- .project-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
- .project-card>.project-preview{height:auto!important;min-height:390px!important;aspect-ratio:16/10!important;border-bottom:0;border-right:1px solid #ffffff18}
- .project-card>.project-preview .carousel-stage{flex:1;min-height:0}
- .project-card>.project-info{min-height:390px!important;padding:clamp(28px,3vw,42px)!important}
- .project-card>.project-info h3{font-size:clamp(27px,2.8vw,36px)}
- .project-card>.project-info>p{font-size:14px;line-height:1.85}
- .project-card>.project-info .project-bottom{margin-top:auto;padding-top:24px}
-}
-@media(max-width:699px){
- .projects-section{padding:48px 16px 0}
- .section-heading h2{font-size:clamp(34px,9vw,44px)}
- .project-card>.project-info{padding:22px 18px!important}
- .project-card>.project-info h3{font-size:24px}
- .project-card>.project-info>p{font-size:12px}
- .project-card>.project-info .project-bottom{align-items:flex-start}
- .project-card>.project-info .project-links{justify-content:flex-end}
- .project-card>.project-info .project-link{padding:9px 10px;font-size:10px}
-}
-@media(prefers-reduced-motion:reduce){.project-card{transition:none}}
+
+/* Faithful vanilla-HTML port of Hami Parsa's ProjectsShowcase / ProjectCard */
+.projects-section{position:relative;max-width:1080px;margin:0 auto;padding:48px 18px 0;isolation:isolate}
+.projects-section:before{content:"";position:absolute;inset:0 0 auto;height:560px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 15%,#8d4b1b20,transparent 66%)}
+.corner-frame{position:absolute;inset:8px 18px auto;height:calc(100% - 8px);pointer-events:none;border:1px solid transparent;border-top-color:#4b321b55;border-left-color:#4b321b33;border-right-color:#4b321b33}
+.section-heading{text-align:center;position:relative;padding:12px 0 0}
+.section-heading h2{font-size:clamp(36px,5vw,60px);line-height:1.15;letter-spacing:-1.5px;margin:12px 0 6px;font-weight:800}
+.section-heading p{font-size:12px;color:#85817b;margin:0}
+.project-controls{display:flex;flex-direction:column;align-items:center;gap:15px;margin:24px auto 34px}
+.filter-row{display:flex;gap:9px}
+.filter-btn{border:1px solid #211d18;background:#151311;color:#9a958d;border-radius:12px;padding:10px 19px;font:11px Manrope;cursor:pointer;transition:all .25s}
+.filter-btn:hover{border-color:#76502a;color:#f0b66c}
+.filter-btn.active{background:#39230f;border-color:#654019;color:#efb45f;box-shadow:0 5px 18px #d78a2520}
+.search-wrap{width:min(100%,420px);height:44px;display:flex;align-items:center;gap:10px;padding:0 13px;background:#1b1814;border:1px solid #29231b;border-radius:12px;color:#8c857b}
+.search-wrap input{width:100%;background:none;border:0;outline:0;color:#eee;font:12px Manrope}
+.search-wrap input::placeholder{color:#777168}
+.project-list{display:flex;flex-direction:column;gap:0;position:relative}
+.project-card{width:100%;margin:0 0 30px;animation:projectCardIn .45s ease both}
+.project-card:last-child{margin-bottom:0}
+@keyframes projectCardIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.project-card-shell{position:relative;background:#0d0d0d;border-radius:24px;overflow:hidden;border:1px solid #ffffff0d;transition:border-color .5s,box-shadow .5s}
+.project-card:hover .project-card-shell{border-color:#fb923c4d;box-shadow:0 24px 60px #0009,0 0 26px #fb923c0d}
+.project-card-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.project-preview{position:relative;width:100%;height:auto;min-height:0;aspect-ratio:16/9;overflow:hidden;background:#0a0a0a;border:0;border-bottom:1px solid #ffffff12}
+.project-preview:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0006,transparent 35%),linear-gradient(0deg,#0009,transparent 32%);z-index:1}
+.carousel-stage{position:relative;width:100%;height:calc(100% - 28px);min-height:0;overflow:hidden}
+.project-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateX(32px);transition:opacity .28s ease,transform .35s ease,visibility .28s}
+.project-slide.active{opacity:1;visibility:visible;transform:translateX(0);z-index:1}
+.project-slide:not(.active){pointer-events:none}
+.preview-top{position:relative;z-index:3;height:28px;flex:0 0 28px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 13px;background:#111;border-bottom:1px solid #29241c;color:#aaa;font:7px "DM Mono",monospace}
+.preview-top span:last-child{white-space:nowrap}
+.featured-tag{position:absolute;z-index:4;top:42px;left:14px;padding:6px 10px;border-radius:20px;background:#4a3016;color:#f2bd6d;font-size:8px;font-weight:700;box-shadow:0 4px 12px #0005}
+.slide-caption{position:absolute;z-index:3;left:14px;bottom:12px;color:#eee9e2;font:7px "DM Mono",monospace;letter-spacing:.8px;text-shadow:0 2px 8px #000;pointer-events:none}
+.carousel-controls{position:absolute;z-index:5;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:center;gap:14px;pointer-events:none}
+.carousel-arrow{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff30;background:#080808b8;color:#eee;font-size:18px;line-height:1;cursor:pointer;pointer-events:auto;transition:.2s}
+.carousel-arrow:hover{border-color:#fb923c;color:#fb923c;background:#17100a}
+.carousel-dots{display:flex;align-items:center;gap:6px;pointer-events:auto}
+.carousel-dot{width:6px;height:6px;padding:0;border:0;border-radius:8px;background:#ffffff55;cursor:pointer;transition:width .25s,background .25s}
+.carousel-dot.active{width:24px;background:#fb923c;box-shadow:0 0 12px #fb923c80}
+.project-info{min-width:0;padding:25px 24px 24px;display:flex;flex-direction:column;justify-content:space-between;background:#0d0d0d;color:#eeeae5}
+.project-info-main{min-width:0}
+.project-category{display:inline-block;color:#a7a19a;background:#ffffff08;border:1px solid #ffffff0d;border-radius:20px;padding:6px 11px;font-size:10px;margin-bottom:12px}
+.project-info h3{font-size:clamp(25px,3vw,34px);font-weight:800;line-height:1.15;letter-spacing:-.8px;margin:0 0 12px;color:#f8f7f5}
+.project-info>p,.project-info-main>p{font-size:13px;line-height:1.8;color:#a8a39c;margin:0;max-width:570px}
+.tech-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tech-tags span{display:inline-flex;align-items:center;gap:5px;background:#ffffff08;border:1px solid #ffffff0d;border-radius:20px;padding:7px 11px;font-size:10px;color:#d0cbc4}
+.wb-info-note{display:flex;align-items:center;gap:9px;margin-top:18px;color:#b7a68d;font:8px "DM Mono",monospace;letter-spacing:1px}
+.wb-info-note i{width:3px;height:3px;border-radius:50%;background:#d58b3c}
+.project-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid #ffffff0d;flex-wrap:wrap}
+.project-engagement{display:flex;align-items:center;gap:20px}
+.like-btn{border:0;background:none;color:#8e8880;font:12px Manrope;cursor:pointer;padding:5px 0;transition:color .2s}
+.like-btn:hover,.like-btn.liked{color:#fb923c}
+.github-stars{display:inline-flex;align-items:center;gap:5px;color:#fbad4a;font:12px Manrope}
+.github-stars>span{font-size:16px}
+.github-stars b{font-weight:600}
+.project-links{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.project-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 15px;border-radius:12px;background:#ffffff12;color:#eee;font-size:11px;font-weight:700;border:1px solid #ffffff0c;transition:all .25s}
+.project-link:hover{background:#fb923c22;color:#ffc17a;border-color:#fb923c55}
+.project-link.github{width:42px;padding:0;min-height:39px;font-size:15px}
+.project-empty{color:#999;text-align:center;padding:50px 10px}
+.project-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:58px auto 0}
+.stat-card{text-align:center;padding:18px 10px;background:#ffffff08;backdrop-filter:blur(8px);border:1px solid #ffffff0d;border-radius:15px;transition:all .3s}
+.stat-card:hover{border-color:#fb923c33;transform:translateY(-3px)}
+.stat-card strong{display:block;font-size:23px;color:#f6f2ec}
+.stat-card small{display:block;font-size:10px;color:#aaa;margin-top:4px}
+.stat-card>span:first-child{font-size:16px}
+.stat-caption{display:block;font-size:9px;color:#666;margin-top:3px}
+@media(min-width:700px){.projects-section{padding:64px 28px 0}.project-info{padding:30px}.project-info h3{font-size:32px}.project-info-main>p{font-size:14px}.project-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1024px){.projects-section{max-width:1080px}.project-card{margin-bottom:32px}.project-card-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.project-preview{height:auto;min-height:0;aspect-ratio:16/10;border-bottom:0;border-right:1px solid #ffffff12}.project-info{padding:36px 38px}.project-info h3{font-size:clamp(28px,3vw,38px)}.project-info-main>p{font-size:15px}.project-bottom{margin-top:24px;padding-top:24px}}
+@media(max-width:520px){.projects-section{padding-left:14px;padding-right:14px}.section-heading h2{font-size:35px}.project-info{padding:22px 18px}.project-info h3{font-size:24px}.project-bottom{align-items:flex-start}.project-links{justify-content:flex-end}.project-link{padding:9px 10px;font-size:10px}.project-engagement{gap:12px}.project-stats{gap:8px}.stat-card{padding:13px 6px}}
+@media(prefers-reduced-motion:reduce){.project-card,.project-slide{animation:none!important;transition:none!important}}
 
 </style>
 </head>
@@ -500,7 +528,7 @@ html{scroll-padding-bottom:18px}
  </div>
  <div class="project-list" id="projectList">
   <article class="project-card" data-favorite="studymate" data-title="studymate ai learning assistant react typescript firebase gemini education learning notes quiz">
-   <div class="project-preview project-carousel" data-slide="0" aria-label="StudyMate AI project preview carousel">
+   <div class="project-card-shell"><div class="project-card-grid"><div class="project-preview project-carousel" data-slide="0" aria-label="StudyMate AI project preview carousel">
     <span class="featured-tag">★ &nbsp; Featured</span>
     <div class="preview-top"><span>◉ &nbsp; STUDYMATE AI</span><span class="slide-count"><b>01</b> / 03</span><span>⌗ &nbsp; APP</span></div>
     <div class="carousel-stage">
@@ -548,18 +576,19 @@ html{scroll-padding-bottom:18px}
     </div>
    </div>
    <div class="project-info">
-    <span class="project-category">AI / Education</span>
+    <div class="project-info-main"><span class="project-category">AI / Education</span>
     <h3>StudyMate AI</h3>
     <p>An AI-powered learning assistant that explains concepts, solves questions, creates smart notes and quizzes, and supports adaptive practice in multiple languages.</p>
-    <div class="tech-tags"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Gemini API</span><span>Firebase</span></div>
+    <div class="tech-tags"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Gemini API</span><span>Firebase</span></div></div>
     <div class="project-bottom">
-     <button class="like-btn" type="button" aria-pressed="false" data-favorite="studymate">♥ &nbsp; Like <span class="like-count">0</span></button>
+     <div class="project-engagement"><button class="like-btn" type="button" aria-pressed="false" data-favorite="studymate">♥ &nbsp; Like <span class="like-count">0</span></button><span class="github-stars" data-repo="amanjha-x07/studymate-ai-project" aria-label="GitHub stars"><span>★</span> <b>…</b></span></div>
      <div class="project-links"><a class="project-link" href="https://studymate-ai-7tkj.onrender.com" target="_blank" rel="noreferrer">🌐 &nbsp; Live Demo</a><a class="project-link" href="https://devpost.com/amanj8547" target="_blank" rel="noreferrer">◎ &nbsp; Project Details</a><a class="project-link github" href="https://github.com/amanjha-x07/studymate-ai-project" target="_blank" rel="noreferrer" aria-label="GitHub repository">⌘</a></div>
     </div>
    </div>
+  </div></div>
   </article>
   <article class="project-card" data-favorite="worldbrief" data-title="worldbrief global news personalized news next.js typescript supabase vercel journalism current affairs world news">
-   <div class="project-preview project-carousel worldbrief-carousel" data-slide="0" aria-label="WorldBrief product overview carousel">
+   <div class="project-card-shell"><div class="project-card-grid"><div class="project-preview project-carousel worldbrief-carousel" data-slide="0" aria-label="WorldBrief product overview carousel">
     <span class="featured-tag">✦ &nbsp; Featured Project</span>
     <div class="preview-top"><span>◉ &nbsp; WORLDBRIEF</span><span class="slide-count"><b>01</b> / 04</span><span>THE WORLD, IN CONTEXT</span></div>
     <div class="carousel-stage">
@@ -624,16 +653,17 @@ html{scroll-padding-bottom:18px}
     </div>
    </div>
    <div class="project-info worldbrief-info">
-    <span class="project-category">WORLD NEWS · PERSONALIZED FOR YOU</span>
+    <div class="project-info-main"><span class="project-category">WORLD NEWS · PERSONALIZED FOR YOU</span>
     <h3>WorldBrief<span class="wb-title-dot">.</span></h3>
     <p class="wb-description">The world is moving. Stay informed. Discover the stories shaping our world, explore perspectives across regions, and make your daily reading experience more relevant through the country, language and topics you choose.</p>
     <div class="wb-info-note"><span>WORLD</span><i></i><span>YOUR EDITION</span><i></i><span>MORE CONTEXT</span></div>
-    <div class="tech-tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>Vercel</span></div>
+    <div class="tech-tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>Vercel</span></div></div>
     <div class="project-bottom">
-     <button class="like-btn" type="button" aria-pressed="false" data-favorite="worldbrief">♥ &nbsp; Like <span class="like-count">0</span></button>
+     <div class="project-engagement"><button class="like-btn" type="button" aria-pressed="false" data-favorite="worldbrief">♥ &nbsp; Like <span class="like-count">0</span></button><span class="github-stars" data-repo="amanjha-x07/global-news-ai" aria-label="GitHub stars"><span>★</span> <b>…</b></span></div>
      <div class="project-links"><a class="project-link" href="https://global-news-ai-tau.vercel.app" target="_blank" rel="noreferrer">🌐 &nbsp; Live Demo</a><a class="project-link github" href="https://github.com/amanjha-x07/global-news-ai" target="_blank" rel="noreferrer" aria-label="GitHub repository">⌘</a></div>
     </div>
    </div>
+  </div></div>
   </article>
  </div>
  <p class="project-empty" id="projectEmpty" role="status" aria-live="polite" hidden>No projects match your search or selected filter.</p>
@@ -703,6 +733,20 @@ document.querySelectorAll(".project-carousel").forEach(carousel=>{
  carousel.querySelector(".next")?.addEventListener("click",()=>showSlide(current+1));
 });
 
+// Match Hami's live GitHub star count in each project card.
+document.querySelectorAll(".github-stars[data-repo]").forEach(async element=>{
+ const repo=element.dataset.repo;
+ try{
+  const response=await fetch("https://api.github.com/repos/"+repo);
+  if(!response.ok)throw new Error("GitHub API unavailable");
+  const data=await response.json();
+  const count=element.querySelector("b");
+  if(count)count.textContent=String(data.stargazers_count??0);
+ }catch(error){
+  const count=element.querySelector("b");
+  if(count)count.textContent="—";
+ }
+});
 const projectSearch=document.getElementById("projectSearch");
 const projectCards=[...document.querySelectorAll(".project-card")];
 const likeButtons=[...document.querySelectorAll(".like-btn[data-favorite]")];
