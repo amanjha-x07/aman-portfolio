@@ -18,28 +18,18 @@ I’m **Aman Kumar Jha**, a B.Tech student in Artificial Intelligence and Machin
 
 This repository contains my personal portfolio website. It introduces me and presents two selected projects through an interactive project showcase.
 
-## Featured Projects
+## ⚡ Project Arsenal
 
-### 1. StudyMate AI
+### 🔥 Featured
 
-An AI-powered learning assistant designed to support students with explanations, question solving, smart notes, quizzes, and adaptive practice.
-
-- **Live Demo:** [StudyMate AI](https://studymate-ai-7tkj.onrender.com)
-- **Project Repository:** [studymate-ai-project](https://github.com/amanjha-x07/studymate-ai-project)
-- **Project Details:** [Devpost](https://devpost.com/amanj8547)
-- **Showcase identity:** Light, clean learning-interface previews.
-
-### 2. WorldBrief
-
-A personalized global news platform built to help readers explore important stories, regional coverage, and topics through their selected country, language, and interests.
-
-- **Live Demo:** [WorldBrief](https://global-news-ai-tau.vercel.app)
-- **Project Repository:** [global-news-ai](https://github.com/amanjha-x07/global-news-ai)
-- **Showcase identity:** Editorial-inspired cream, charcoal, and red visual theme.
+| Project | Stack | Links |
+|---------|-------|-------|
+| 📚 **StudyMate AI** | React, TypeScript, Gemini AI, Firebase, Node.js | [🔮 Live](https://studymate-ai-7tkj.onrender.com) · [📁 Repo](https://github.com/amanjha-x07/studymate-ai-project) · [📄 Details](https://devpost.com/amanj8547) |
+| 🌍 **WorldBrief** | Next.js, React, TypeScript, Tailwind CSS, Supabase, Gemini API | [🔮 Live](https://global-news-ai-tau.vercel.app/) · [📁 Repo](https://github.com/amanjha-x07/global-news-ai) |
 
 ## Portfolio Features
 
-- Hami Parsa reference-inspired, full-width project rows: 16:10 preview carousel on the left and project details on the right on desktop; stacked layout on mobile.
+- Full-width project showcase with a preview carousel on the left and project details on the right on desktop; stacked layout on mobile.
 - Project preview carousels with navigation arrows, slide indicators, and touch-swipe navigation.
 - **All Projects** and **Favorites** filters.
 - Project search by title and related keywords.
